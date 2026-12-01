@@ -1,0 +1,95 @@
+---
+import type { BlogPost } from "../lib/blog";
+import BlogListing from "./BlogListing.astro";
+import UiIcon from "./UiIcon.astro";
+interface Props {
+  posts: BlogPost[];
+  initialPosts: BlogPost[];
+  start?: number;
+}
+const { posts, initialPosts, start = 0 } = Astro.props;
+const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort(
+  (a, b) => a.localeCompare(b),
+);
+---
+
+<section data-blog-explorer aria-label="Browse blog posts">
+  {
+    posts.length > 0 && (
+      <>
+        <form
+          class="blog-controls"
+          role="search"
+          aria-label="Search blog posts"
+          data-blog-controls
+          hidden
+        >
+          <label class="blog-search-field">
+            <span class="blog-control-label">Search the notebook</span>
+            <span class="project-search blog-search">
+              <UiIcon name="ri:search-line" size={19} />
+              <input
+                type="search"
+                name="q"
+                placeholder="Search stories, projects, or ideas…"
+                autocomplete="off"
+                data-blog-query
+                aria-controls="blog-results"
+              />
+            </span>
+          </label>
+          <label class="blog-topic-field">
+            <span class="blog-control-label">Topic</span>
+            <select name="topic" data-blog-topic aria-controls="blog-results">
+              <option value="">All topics ({posts.length})</option>
+              {topics.map((topic) => (
+                <option value={topic}>
+                  {topic} (
+                  {
+                    posts.filter((post) => post.data.tags.includes(topic))
+                      .length
+                  }
+                  )
+                </option>
+              ))}
+            </select>
+          </label>
+        </form>
+        <div class="blog-results-summary">
+          <p
+            class="mono"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-blog-count
+          >
+            Showing {start + 1}–{start + initialPosts.length} of {posts.length}{" "}
+            notes · newest first
+          </p>
+          <button class="blog-clear" type="button" data-blog-reset hidden>
+            Clear filters <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </>
+    )
+  }
+  <div id="blog-results" data-blog-results>
+    <BlogListing posts={initialPosts} />
+  </div>
+  <div class="blog-no-results" data-blog-empty hidden>
+    <UiIcon name="ri:search-line" size={28} />
+    <h2>No notes found.</h2>
+    <p>Try another phrase or choose a different topic.</p>
+    <button class="button button-outline" type="button" data-blog-reset
+      >Clear filters</button
+    >
+  </div>
+  <div data-blog-pagination><slot /></div>
+  {
+    posts.length > 0 && (
+      <template data-blog-archive>
+        <BlogListing posts={posts} searchable />
+      </template>
+    )
+  }
+</section>

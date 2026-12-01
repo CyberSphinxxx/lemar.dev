@@ -9,7 +9,7 @@
     "image": "/pfp.jpeg",
     "email": "johnlemargonzales@gmail.com",
     "url": "https://github.com/CyberSphinxxx/lemar.dev",
-    "summary": "Top 20 GitHub Committer in the Philippines. IT Lead at GDGoC USTP, and Technology Department & Programmers Varsity Head at SITE USTP CDO. I build high-performance web applications and AI-driven tools, leveraging modern stacks and local AI like Ollama and Whisper to create innovative, scalable solutions.",
+    "summary": "Top 20 GitHub Committer in the Philippines. Data Science Ambassador at GDGoC USTP, and Technology Department & Programmers Varsity Head at SITE USTP CDO. I build high-performance web applications and AI-driven tools, leveraging modern stacks and local AI like Ollama and Whisper to create innovative, scalable solutions.",
     "theme": "platinum",
     "location": {
       "address": "Cagayan de Oro City",
@@ -64,7 +64,7 @@
   },
   "work": [
     {
-      "name": "SITE (Society of Information Technology Enthusiasts)",
+      "name": "SITE (Society of Information Technology Enthusiast)",
       "position": "Technology Department Head",
       "url": "",
       "location_type": "Hybrid",
@@ -87,7 +87,7 @@
       }
     },
     {
-      "name": "SITE (Society of Information Technology Enthusiasts)",
+      "name": "SITE (Society of Information Technology Enthusiast)",
       "position": "Programmers Varsity (PROGVAR) Head",
       "url": "",
       "location_type": "Hybrid",
@@ -99,7 +99,7 @@
         "Organized technical study sessions, workshops, and programming activities.",
         "Managed developers assigned under PROGVAR division.",
         "Guided tech stacks, coding standards, and project direction.",
-        "Led the team that won 1st place at the IEEE Smart Mobility Hackathon 2025 with the 'Smart Unmanned Submersible Rover for Coral Health Monitoring' project."
+        "Led the team that finished as 1st Runner-Up at the IEEE Smart Mobility Hackathon 2025 with the 'Smart Unmanned Submersible Rover for Coral Health Monitoring' project."
       ],
       "skills": {
         "Python": "simple-icons:python",
@@ -111,14 +111,26 @@
       }
     },
     {
-      "name": "Google Developer Groups on Campus USTP",
+      "name": "Google Developers Group on Campus USTP",
+      "position": "Data Science Ambassador",
+      "url": "",
+      "location_type": "Hybrid",
+      "location": "Cagayan de Oro, PH",
+      "startDate": "2026-08-01",
+      "endDate": null,
+      "summary": "Data Science Ambassador at GDGoC USTP.",
+      "responsibilities": [],
+      "skills": {}
+    },
+    {
+      "name": "Google Developers Group on Campus USTP",
       "position": "Information Technology Lead",
       "url": "",
       "location_type": "Hybrid",
       "location": "Cagayan de Oro, PH",
       "startDate": "2024-09-01",
-      "endDate": null,
-      "summary": "Oversees IT operations and project development within GDGoC USTP, supporting community events and technical workshops.",
+      "endDate": "2026-08-01",
+      "summary": "Oversaw IT operations and project development within GDGoC USTP, supporting community events and technical workshops.",
       "responsibilities": [
         "Develop innovative solutions for the organization.",
         "Manage the organization's technological infrastructure.",
@@ -138,7 +150,7 @@
       }
     },
     {
-      "name": "Google Developer Groups on Campus USTP",
+      "name": "Google Developers Group on Campus USTP",
       "position": "Information Technology Ambassador",
       "url": "",
       "location_type": "Hybrid",
@@ -622,19 +634,6 @@
       "stack": {
         "TypeScript": "simple-icons:typescript",
         "React": "simple-icons:react"
-      }
-    },
-    {
-      "name": "CodeSplit",
-      "isActive": true,
-      "description": "A professional, browser-based integrated development environment (IDE) featuring a Monaco Editor instance with advanced productivity tools and instant live preview capabilities.",
-      "highlights": [],
-      "url": "https://codesplit-ph.vercel.app",
-      "github": "https://github.com/CyberSphinxxx/CodeSplit",
-      "stack": {
-        "React": "simple-icons:react",
-        "TypeScript": "simple-icons:typescript",
-        "Vite": "simple-icons:vite"
       }
     },
     {

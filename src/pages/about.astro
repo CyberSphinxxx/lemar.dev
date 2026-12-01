@@ -1,0 +1,538 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import UiIcon from "../components/UiIcon.astro";
+import { experienceGroups } from "../data/experience";
+import CV from "@cv";
+
+const communityGroups = experienceGroups
+  .filter((group) => ["site", "gdgoc"].includes(group.id))
+  .map((group) => ({
+    ...group,
+    roles: group.roles.filter((role) => !role.endDate),
+  }));
+const interests = [
+  {
+    number: "01",
+    title: "Tools for everyday learning",
+    description:
+      "Study sessions, schedules, and practice are recurring themes in my work. I’m interested in making those routines easier to navigate, from exam preparation to finding a typing rhythm.",
+    links: [
+      { label: "ReviewTayo", href: "/projects/reviewtayo/" },
+      { label: "TypeGlow", href: "/projects/typeglow/" },
+    ],
+  },
+  {
+    number: "02",
+    title: "AI with a specific job",
+    description:
+      "I explore local models, speech processing, and computer vision. The useful question for me is what the technology helps someone do: manage an academic schedule, for example, or study coral health through visual input.",
+    links: [
+      { label: "LAFINA", href: "/projects/lafina/" },
+      { label: "Coral Vision", href: "/projects/coral-vision/" },
+    ],
+  },
+  {
+    number: "03",
+    title: "Experiments across systems",
+    description:
+      "Some projects begin with a technical question. Working with game engines, 3D environments, and integrations gives me room to investigate how different pieces of software can work together.",
+    links: [
+      { label: "MinePeak", href: "/projects/minepeak/" },
+      { label: "Games & systems tools", href: "/skills/#tools-4" },
+    ],
+  },
+];
+---
+
+<Layout
+  title="About — Lemar Gonzales"
+  description="Meet John Lemar Gonzales: a full stack developer and student leader in Cagayan de Oro, working across web applications, local AI, computer vision, and developer communities."
+>
+  <main id="main" class="shell about-page" tabindex="-1">
+    <PageHeading
+      eyebrow="THE PERSON BEHIND THE WORK"
+      title="About"
+      description="I’m Lemar, a full stack developer and student leader based in Cagayan de Oro, Philippines."
+    />
+
+    <section class="about-intro" aria-labelledby="about-intro-title">
+      <figure class="about-portrait">
+        <img
+          src="/projects/lemar-portrait.webp"
+          alt="John Lemar Gonzales wearing a black suit"
+          width="960"
+          height="540"
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span>John Lemar Gonzales</span><span class="mono"
+            >DEVELOPER & STUDENT LEADER</span>
+        </figcaption>
+      </figure>
+      <div class="about-intro-copy">
+        <h2 id="about-intro-title">
+          I like figuring things out.<br /><span class="serif-word"
+            >Then building with what I learn.</span>
+        </h2>
+        <p>
+          My work moves between web applications, local AI, computer vision, and
+          game systems. I enjoy following a question far enough to turn it into
+          something people can try, whether that’s a study tool, a research
+          application, or an experimental integration.
+        </p>
+        <p>
+          Alongside my own projects, I take on technical and community
+          responsibilities at SITE USTP CDO and GDGoC USTP. That means working
+          with people as well as software: organizing learning activities,
+          guiding student developers, and supporting the tools a community
+          relies on.
+        </p>
+        <dl class="about-facts">
+          <div>
+            <dt>Based in</dt><dd>{CV.basics.location.city}, Philippines</dd>
+          </div>
+          <div><dt>Working across</dt><dd>Web · AI · Computer vision</dd></div>
+          <div>
+            <dt>Languages</dt><dd>
+              {CV.languages.map((entry) => entry.language).join(" · ")}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about-chapter" aria-labelledby="about-curiosity-title">
+      <div class="about-chapter-heading">
+        <p class="eyebrow">A THREAD THROUGH THE WORK</p><h2
+          id="about-curiosity-title"
+        >
+          Curiosity across disciplines.
+        </h2>
+      </div>
+      <div class="about-chapter-body">
+        <p class="about-lede">
+          Before the web apps, there were visual experiments.
+        </p>
+        <p>
+          My early work includes Blender studies from 2020 and Photoshop
+          projects. In 2022, I led research on a Roblox-based virtual tour of
+          the City Museum of Cagayan de Oro. That project brought 3D
+          environments, Lua, and a local subject into one experience.
+        </p>
+        <p>
+          Today, that range shows up in a different mix of projects: interfaces
+          for students, Python and computer vision workflows, and experiments
+          that connect game runtimes. I keep those earlier studies in my
+          notebook because they’re part of the work that led here.
+        </p>
+        <a class="text-link" href="/blog/early-blender-workflow-2020/"
+          >See an early Blender study<UiIcon
+            name="ri:arrow-right-up-line"
+            size={18}
+          /></a
+        >
+      </div>
+    </section>
+
+    <section class="about-chapter" aria-labelledby="about-interests-title">
+      <div class="about-chapter-heading">
+        <p class="eyebrow">WHAT I WORK ON</p><h2 id="about-interests-title">
+          A few recurring interests.
+        </h2><a class="text-link" href="/skills/"
+          >Explore my tools<UiIcon name="ri:tools-line" size={18} /></a>
+      </div>
+      <ol class="about-interests">
+        {
+          interests.map((interest) => (
+            <li>
+              <span class="mono about-interest-number" aria-hidden="true">
+                {interest.number}
+              </span>
+              <div>
+                <>
+                  <h3>{interest.title}</h3>
+                  <p>{interest.description}</p>
+                  <div class="about-related-links">
+                    {interest.links.map((link) => (
+                      <a href={link.href}>
+                        {link.label}
+                        <UiIcon name="ri:arrow-right-up-line" size={15} />
+                      </a>
+                    ))}
+                  </div>
+                </>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="about-chapter" aria-labelledby="about-approach-title">
+      <div class="about-chapter-heading">
+        <p class="eyebrow">HOW I APPROACH A BUILD</p><h2
+          id="about-approach-title"
+        >
+          Start with the problem.
+        </h2>
+      </div>
+      <div class="about-chapter-body">
+        <p>
+          At the AWS mini hackathon, our team built RoutaCagayan around a
+          concrete commuter question: which jeepney should I take, and where do
+          I board? We defined the requirements, planned the architecture, and
+          broke the work into tasks before writing code.
+        </p>
+        <p>
+          That experience captures an approach I want to keep developing:
+          understand the person using the software, choose tools around the
+          problem, and make the idea concrete enough to test. I use AI-assisted
+          tools as part of that process, with the requirements and technical
+          decisions still needing attention.
+        </p>
+        <a class="text-link" href="/blog/routacagayan-hackathon-reflection/"
+          >Read the RoutaCagayan reflection<UiIcon
+            name="ri:arrow-right-up-line"
+            size={18}
+          /></a
+        >
+      </div>
+    </section>
+
+    <section class="about-chapter" aria-labelledby="about-community-title">
+      <div class="about-chapter-heading">
+        <p class="eyebrow">BUILDING WITH PEOPLE</p><h2
+          id="about-community-title"
+        >
+          Part of a community.
+        </h2><a class="text-link" href="/experience/"
+          >The full experience timeline<UiIcon
+            name="ri:history-line"
+            size={18}
+          /></a>
+      </div>
+      <div class="about-chapter-body">
+        <p>
+          At SITE, my responsibilities include technology resources and
+          infrastructure, as well as guiding PROGVAR’s student developers
+          through programming activities and project work. At GDGoC USTP, I now
+          serve as Data Science Ambassador, following earlier IT ambassador and
+          lead roles.
+        </p>
+        <ul
+          class="about-current-roles"
+          aria-label="Current campus community roles"
+        >
+          {
+            communityGroups.map((group) => (
+              <li>
+                <>
+                  <UiIcon name={group.icon} size={22} />
+                  <div>
+                  <h3>{group.name}</h3>
+                  <p class="about-organization-name">{group.fullName}</p>
+                    {group.roles.map((role) => (
+                      <p>{role.position}</p>
+                    ))}
+                  </div>
+                </>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          My community work also includes scouting mentorship and volunteer
+          activities. A reading-literacy activity at Iponan Elementary School
+          was one opportunity to contribute beyond a technical setting.
+        </p>
+        <a class="text-link" href="/blog/igniting-change-volunteerism-literacy/"
+          >A note on learning through service<UiIcon
+            name="ri:arrow-right-up-line"
+            size={18}
+          /></a
+        >
+      </div>
+    </section>
+
+    <section class="about-next" aria-labelledby="about-next-title">
+      <div>
+        <p class="eyebrow">KEEP THE CONVERSATION GOING</p><h2
+          id="about-next-title"
+        >
+          Have something in mind?
+        </h2><p>
+          A project, a technical question, or something we could build together.
+        </p>
+      </div>
+      <a
+        class="button button-primary"
+        href={`mailto:${CV.basics.email}`}
+        data-contact-trigger
+        aria-haspopup="dialog"
+        >Let’s talk<UiIcon name="ri:chat-1-line" size={18} /></a
+      >
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .about-page {
+    padding-bottom: 100px;
+  }
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(36px, 6vw, 88px);
+    padding-bottom: 88px;
+  }
+  .about-portrait {
+    min-width: 0;
+    background: var(--surface);
+  }
+  .about-portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.5;
+    object-fit: cover;
+    object-position: 50% 47%;
+  }
+  .about-portrait figcaption {
+    display: grid;
+    gap: 6px;
+    border-top: 3px solid var(--accent);
+    padding: 20px 24px;
+  }
+  .about-portrait figcaption .mono {
+    color: var(--muted);
+    font-size: 0.625rem;
+  }
+  .about-intro-copy h2 {
+    font-size: clamp(1.75rem, 3vw, 2.65rem);
+    line-height: 1.25;
+    margin-bottom: 28px;
+  }
+  .about-intro-copy h2 .serif-word {
+    color: var(--accent);
+  }
+  .about-intro-copy > p,
+  .about-chapter-body > p,
+  .about-interests p {
+    color: var(--muted);
+    line-height: 1.85;
+  }
+  .about-intro-copy > p + p,
+  .about-chapter-body > p + p {
+    margin-top: 20px;
+  }
+  .about-facts {
+    margin: 30px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .about-facts > div {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-block: 12px;
+    font-size: 0.8125rem;
+  }
+  .about-facts dt {
+    color: var(--muted);
+  }
+  .about-facts dd {
+    margin: 0;
+  }
+  .about-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(36px, 6vw, 88px);
+    padding-block: 64px;
+    border-top: 1px solid var(--line);
+  }
+  .about-chapter-heading h2 {
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    max-width: 360px;
+  }
+  .about-chapter-heading > a {
+    margin-top: 24px;
+  }
+  .about-chapter-body {
+    max-width: 670px;
+  }
+  .about-chapter-body > .about-lede {
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .about-chapter-body > a {
+    margin-top: 24px;
+  }
+  .about-interests > li {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .about-interests > li + li {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .about-interest-number {
+    color: var(--accent);
+    padding-top: 5px;
+  }
+  .about-interests h3 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+  }
+  .about-interests p {
+    margin-top: 12px;
+  }
+  .about-related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 12px;
+  }
+  .about-related-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    font-size: 0.8125rem;
+  }
+  .about-related-links svg {
+    color: var(--accent);
+  }
+  .about-current-roles {
+    margin-block: 28px;
+    border-block: 1px solid var(--line);
+  }
+  .about-current-roles > li {
+    display: flex;
+    gap: 18px;
+    padding-block: 24px;
+  }
+  .about-current-roles > li + li {
+    border-top: 1px solid var(--line);
+  }
+  .about-current-roles > li > svg {
+    flex-shrink: 0;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+  .about-current-roles h3 {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .about-current-roles p {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .about-current-roles .about-organization-name {
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .about-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 40px;
+    background: var(--surface);
+    border-top: 2px solid var(--accent);
+    margin-top: 24px;
+  }
+  .about-next h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .about-next p:not(.eyebrow) {
+    margin-top: 16px;
+    color: var(--muted);
+    max-width: 500px;
+  }
+  .about-next .eyebrow {
+    margin-bottom: 14px;
+  }
+  .about-next > a {
+    flex-shrink: 0;
+  }
+  @media (hover: hover) {
+    .about-related-links a:hover {
+      text-decoration: underline;
+    }
+  }
+  @media (max-width: 900px) {
+    .about-intro {
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+      gap: 32px;
+      padding-bottom: 56px;
+    }
+    .about-chapter {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 32px;
+    }
+    .about-facts > div {
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+  }
+  @media (max-width: 660px) {
+    .about-page {
+      padding-bottom: 64px;
+    }
+    .about-intro,
+    .about-chapter {
+      grid-template-columns: 1fr;
+    }
+    .about-portrait {
+      max-width: 420px;
+    }
+    .about-portrait img {
+      aspect-ratio: 1.1;
+    }
+    .about-portrait figcaption {
+      padding: 16px 20px;
+    }
+    .about-intro-copy h2 {
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+    }
+    .about-chapter {
+      padding-block: 40px;
+      gap: 28px;
+    }
+    .about-chapter-heading h2 {
+      max-width: none;
+    }
+    .about-interests > li {
+      gap: 12px;
+    }
+    .about-next {
+      flex-direction: column;
+      align-items: start;
+      padding: 28px 22px;
+      gap: 24px;
+    }
+    .about-related-links {
+      gap: 2px 18px;
+    }
+  }
+  @media print {
+    .about-intro {
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+    }
+    .about-chapter {
+      padding-block: 28px;
+      gap: 28px;
+    }
+    .about-next {
+      display: none;
+    }
+  }
+</style>

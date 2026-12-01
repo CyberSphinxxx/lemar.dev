@@ -1,0 +1,52 @@
+---
+import Brand from "./Brand.astro";
+import UiIcon from "./UiIcon.astro";
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer shell">
+  <div class="footer-top">
+    <div class="footer-identity">
+      <Brand compact /><p>
+        John Lemar Gonzales<br />Developer, student leader, curious human.
+      </p><span class="footer-location"
+        ><UiIcon name="ri:map-pin-line" size={16} />Cagayan de Oro, Philippines</span>
+    </div>
+    <div class="footer-invitation">
+      <p class="eyebrow">GOOD WORK STARTS WITH A CONVERSATION</p><a
+        class="footer-contact"
+        href="mailto:johnlemargonzales@gmail.com"
+        data-contact-trigger
+        aria-haspopup="dialog"
+        >What are you working on?<UiIcon
+          name="ri:arrow-right-up-line"
+          size={25}
+        /></a
+      ><p>For a project, a collaboration, or a quick hello.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <nav aria-label="Social links">
+      <a
+        href="https://github.com/CyberSphinxxx"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><UiIcon name="ri:github-line" size={18} />GitHub</a
+      ><a
+        href="https://www.linkedin.com/in/john-lemar-gonzales-28011b28b"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><UiIcon name="ri:linkedin-box-line" size={18} />LinkedIn</a
+      ><a
+        href="https://www.facebook.com/johnlemgonzales/"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><UiIcon name="ri:facebook-circle-line" size={18} />Facebook</a
+      >
+    </nav><div>
+      <span>© {year} John Lemar Gonzales</span><a href="#top"
+        >Back to top<UiIcon name="ri:arrow-up-line" size={16} /></a
+      >
+    </div>
+  </div>
+</footer>

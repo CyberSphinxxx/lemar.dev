@@ -1,0 +1,22 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a
+  class:list={["brand", { "brand-compact": compact }]}
+  href="/"
+  aria-label="Lemar.dev home"
+>
+  <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"
+    ><path d="M8 6h8v26h24v8H8V6Z" fill="currentColor"></path><path
+      d="M27 6h13v13h-7v-6h-6V6Z"
+      fill="#fb784f"></path></svg
+  >
+  <span
+    >lemar<span class="brand-dot">.</span><span class="brand-dev">dev</span
+    ></span
+  >
+</a>

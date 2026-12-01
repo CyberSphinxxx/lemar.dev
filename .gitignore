@@ -29,3 +29,13 @@ yarn-error.log
 
 # Vercel
 .vercel
+
+# Local design research images (optimized site assets live in public/projects)
+.design/source-media/
+.design/media-contact-sheet.jpg
+.design/media-contact-sheet.png
+.design/retry-captures.jpg
+.design/linkedin-import.raw.json
+.design/linkedin-originals/
+.design/linkedin-media-pending.json
+.design/linkedin-covers.jpg

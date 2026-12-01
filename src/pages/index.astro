@@ -1,130 +1,244 @@
 ---
-import Layout from "@layouts/Layout.astro";
-
-import About from "@/components/sections/About.astro";
-import Experience from "@/components/sections/Experience.astro";
-import Hero from "@/components/sections/Hero.astro";
-import Projects from "@/components/sections/Projects.astro";
-import Skills from "@/components/sections/Skills.astro";
-import LogoWall from "@/components/sections/logoWall.astro";
+import Layout from "../layouts/Layout.astro";
+import AsciiStudy from "../components/AsciiStudy.astro";
+import ToolsGrid from "../components/ToolsGrid.astro";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import UiIcon from "../components/UiIcon.astro";
+import { featuredTools } from "../data/skills";
+import { featuredProjects, projects } from "../data/projects";
+import { getPublishedPosts, postDate } from "../lib/blog";
+import CV from "@cv";
+const posts = (await getPublishedPosts()).slice(0, 2);
 ---
 
-<Layout title="Lemar.dev">
-  <main
-    class="relative grid h-full max-w-screen-2xl gap-12 p-8 max-sm:py-16 md:min-h-screen md:grid-cols-2 md:p-16 xl:gap-24 text-skin-base print:gap-4"
-  >
-    <div
-      class="slide-enter space-y-6 ease-in md:col-span-1 print:grid print:grid-cols-5 print:space-y-0 md:sticky top-4 self-start h-min"
+<Layout title="John Lemar Gonzales — Developer & curious human">
+  <main id="main" tabindex="-1">
+    <section class="home-hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-intro">
+          <span class="intro-line" aria-hidden="true"></span>JOHN LEMAR GONZALES
+        </p><h1 id="hero-title">
+          Curiosity,<br />put to <span class="serif-word">work.</span>
+        </h1><p class="hero-description">
+          I’m Lemar—a full stack developer and student leader in the
+          Philippines. I build web apps, explore local AI, and help people build
+          together.
+        </p><div class="hero-actions">
+          <a class="button button-primary" href="/about/"
+            >Meet the person<UiIcon name="ri:user-smile-line" size={19} /></a
+          ><a
+            class="text-link"
+            href="mailto:johnlemargonzales@gmail.com"
+            data-contact-trigger
+            aria-haspopup="dialog"
+            >Let’s talk<UiIcon name="ri:chat-1-line" size={18} /></a
+          >
+        </div><p class="hero-location mono">
+          <UiIcon name="ri:map-pin-line" size={15} />CAGAYAN DE ORO, PH<span
+            data-ph-time></span>
+        </p>
+      </div><AsciiStudy /><div class="hero-bottom mono">
+        <span>DEVELOPER / STUDENT LEADER / CURIOUS HUMAN</span><span
+          >THERE’S ALWAYS SOMETHING TO FIGURE OUT.</span
+        >
+      </div>
+    </section>
+
+    <section
+      class="profile-section section-space"
+      id="about"
+      aria-labelledby="about-title"
     >
-      <Hero className="col-span-2" />
-      <About className="col-span-3" />
-      <LogoWall />
-      <Skills className="print:col-span-full" />
-    </div>
-    <div
-      class="slide-enter-content space-y-12 md:col-span-1 print:grid print:grid-cols-5 print:grid-flow-row print:gap-2 print:space-y-0"
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LITTLE ABOUT ME</p><h2 id="about-title">
+              The person, before the projects<span class="orange-period">.</span
+              >
+            </h2>
+          </div>
+        </div><div class="profile-layout">
+          <figure class="profile-photo">
+            <img
+              src="/projects/lemar-portrait.webp"
+              alt="John Lemar Gonzales wearing a black suit"
+              width="960"
+              height="540"
+              loading="lazy"
+            /><figcaption>
+              <strong>John Lemar Gonzales</strong><span
+                >Developer & student leader</span
+              >
+            </figcaption><span class="photo-corner" aria-hidden="true"></span>
+          </figure><div class="profile-story">
+            <p class="profile-lede">
+              I like understanding how things work.<br /><span
+                class="serif-word">Then making something of it.</span
+              >
+            </p><p>
+              My work sits between web development, local AI, and computer
+              vision. Sometimes that means building a focused tool for students.
+              Sometimes it means connecting two game runtimes just to see what’s
+              possible.
+            </p><p>
+              Outside my own projects, I help lead student developers at SITE
+              USTP CDO and support the GDGoC USTP community. I enjoy the part
+              where an idea becomes a shared project, and everyone gets a little
+              better along the way.
+            </p><div class="profile-facts">
+              <div>
+                <UiIcon name="ri:map-pin-line" size={19} /><span
+                  ><small>BASED IN</small>Cagayan de Oro, Philippines</span
+                >
+              </div><div>
+                <UiIcon name="ri:translate-2" size={19} /><span
+                  ><small>HAPPY TO TALK IN</small>English, Tagalog & Bisaya</span
+                >
+              </div>
+            </div><a class="text-link profile-about-link" href="/about/"
+              >More about me<UiIcon
+                name="ri:arrow-right-up-line"
+                size={18}
+              /></a
+            ><div class="profile-socials">
+              {
+                CV.basics.profiles
+                  .filter((p) =>
+                    ["GitHub", "LinkedIn", "ORCID", "Discord"].includes(
+                      p.network,
+                    ),
+                  )
+                  .map((profile) => (
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <UiIcon name={profile.icon} size={19} />
+                      {profile.network}
+                    </a>
+                  ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="home-tools shell section-space"
+      id="skills"
+      aria-labelledby="skills-title"
     >
-      <Experience className="print:col-span-3" />
-      <Projects className="print:hidden" />
-    </div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE TOOLS BEHIND THE WORK</p><h2 id="skills-title">
+            A practical toolbox<span class="orange-period">.</span>
+          </h2>
+        </div><p>
+          Chosen for what the project needs.<br />Always room to learn something
+          new.
+        </p>
+      </div><ToolsGrid tools={featuredTools} /><div class="section-bottom">
+        <p>
+          Web, data, computer vision, design, and the workflow around them.
+        </p><a class="text-link" href="/skills/"
+          >Explore all skills & tools<UiIcon
+            name="ri:tools-line"
+            size={18}
+          /></a
+        >
+      </div>
+    </section>
+
+    <section
+      class="home-experience section-space"
+      id="experience"
+      aria-labelledby="experience-title"
+    >
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LEARNING TO BUILD WITH PEOPLE</p><h2
+              id="experience-title"
+            >
+              Experience, in context<span class="orange-period">.</span>
+            </h2>
+          </div><a class="text-link" href="/experience/"
+            >The full timeline<UiIcon name="ri:history-line" size={18} /></a
+          >
+        </div><div class="home-timeline-layout">
+          <div class="experience-intro">
+            <p>Good projects need more than good code.</p><p>
+              These are some of the teams where I’ve taken responsibility,
+              shared what I know, and learned from others.
+            </p>
+          </div><ExperienceTimeline compact />
+        </div>
+      </div>
+    </section>
+
+    <section class="home-notes shell" aria-labelledby="notes-title">
+      <span class="notes-icon"
+        ><UiIcon name="ri:quill-pen-line" size={31} /></span
+      ><div>
+        <p class="eyebrow">NOTES FROM THE WORKSPACE</p><h2 id="notes-title">
+          {
+            posts.length
+              ? "A few things worth writing down."
+              : "A notebook for what comes next."
+          }
+        </h2>{
+          posts.length ? (
+            <ul>
+              {posts.map((post) => (
+                <li>
+                  <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {postDate(post.data.pubDate)}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              Project stories, lessons, and useful detours. The first post is
+              still on its way.
+            </p>
+          )
+        }
+      </div><a class="text-link" href="/blog/"
+        >Visit the blog<UiIcon name="ri:book-open-line" size={18} /></a
+      >
+    </section>
+
+    <section
+      class="work-section shell section-space"
+      id="work"
+      aria-labelledby="work-title"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHERE THE CURIOSITY ENDS UP</p><h2 id="work-title">
+            Selected projects<span class="orange-period">.</span>
+          </h2>
+        </div><p>
+          A few things I’ve made,<br />with real screens and the story behind
+          them.
+        </p>
+      </div><div class="project-grid">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div><div class="section-bottom">
+        <p>
+          {projects.length} projects across web, AI, mobile, and game systems.
+        </p><a class="button button-outline" href="/projects/"
+          >Explore the full collection<UiIcon
+            name="ri:folder-3-line"
+            size={19}
+          /></a
+        >
+      </div>
+    </section>
   </main>
 </Layout>
-<style is:global>
-  * {
-    scrollbar-color: var(--color-button-muted) var(--color-fill);
-  }
-  @page {
-    size: auto;
-    margin: 0;
-  }
-  main {
-    margin: auto;
-    width: 100%;
-  }
-
-  @keyframes slide-enter {
-    0% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .slide-enter,
-    .slide-enter-content > *:not(:has(.table-of-contents)) {
-      --enter-stage: 0;
-      --enter-step: 150ms;
-      --enter-initial: 0ms;
-      animation: slide-enter 1s both 1;
-      animation-delay: calc(
-        var(--enter-initial) + var(--enter-stage) * var(--enter-step)
-      );
-    }
-
-    .slide-enter-content > *:nth-child(1) {
-      --enter-stage: 1 !important;
-    }
-    .slide-enter-content > *:nth-child(2) {
-      --enter-stage: 2 !important;
-    }
-    .slide-enter-content > *:nth-child(3) {
-      --enter-stage: 3 !important;
-    }
-    .slide-enter-content > *:nth-child(4) {
-      --enter-stage: 4 !important;
-    }
-    .slide-enter-content > *:nth-child(5) {
-      --enter-stage: 5 !important;
-    }
-    .slide-enter-content > *:nth-child(6) {
-      --enter-stage: 6 !important;
-    }
-    .slide-enter-content > *:nth-child(7) {
-      --enter-stage: 7 !important;
-    }
-    .slide-enter-content > *:nth-child(8) {
-      --enter-stage: 8 !important;
-    }
-    .slide-enter-content > *:nth-child(9) {
-      --enter-stage: 9 !important;
-    }
-    .slide-enter-content > *:nth-child(10) {
-      --enter-stage: 10 !important;
-    }
-    .slide-enter-content > *:nth-child(11) {
-      --enter-stage: 11 !important;
-    }
-    .slide-enter-content > *:nth-child(12) {
-      --enter-stage: 12 !important;
-    }
-    .slide-enter-content > *:nth-child(13) {
-      --enter-stage: 13 !important;
-    }
-    .slide-enter-content > *:nth-child(14) {
-      --enter-stage: 14 !important;
-    }
-    .slide-enter-content > *:nth-child(15) {
-      --enter-stage: 15 !important;
-    }
-    .slide-enter-content > *:nth-child(16) {
-      --enter-stage: 16 !important;
-    }
-    .slide-enter-content > *:nth-child(17) {
-      --enter-stage: 17 !important;
-    }
-    .slide-enter-content > *:nth-child(18) {
-      --enter-stage: 18 !important;
-    }
-    .slide-enter-content > *:nth-child(19) {
-      --enter-stage: 19 !important;
-    }
-    .slide-enter-content > *:nth-child(20) {
-      --enter-stage: 20 !important;
-    }
-  }
-</style>

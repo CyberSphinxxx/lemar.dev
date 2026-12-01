@@ -1,94 +1,34 @@
 ---
-import '../globals.css';
+import "../globals.css";
 import CV from "@cv";
-import Analytics from '@vercel/analytics/astro';
-import BackgroundArt from "../components/BackgroundArt.astro"
-import { Icon } from 'astro-icon/components';
-
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ContactDialog from "../components/ContactDialog.astro";
 interface Props {
   title: string;
   description?: string;
-  image?: string;
-  canonicalURL?: string;
-  keywords?: string[];
 }
-
-const { 
+const {
   title,
-  image = CV.basics.image,
-  canonicalURL = CV.basics.url,
-  keywords = [
-    "Full Stack Developer",
-    "Frontend Developer",
-    "Backend Developer",
-    "Web Developer",
-    "Software Engineer",
-    "Portfolio"
-  ]
+  description = "John Lemar Gonzales — full stack developer and student leader in Cagayan de Oro, Philippines. Selected web, mobile, and computer vision projects.",
 } = Astro.props;
-
-const { url, theme, name, location } = CV.basics;
-const { city, region } = location;
-
-// Create a more detailed description
-const detailedDescription = `Explore my portfolio, projects, and contact info.`;
-
-// Create structured data for better SEO
-const structuredData = {
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
+const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": name,
-  "jobTitle": CV.basics.label,
-  "url": url,
-  "email": CV.basics.email,
-  "alumniOf": (CV as any).education?.[0]?.institution,
-  "knowsLanguage": CV.languages?.map(lang => lang.language),
-  "sameAs": CV.basics.profiles.map(profile => profile.url),
-  "image": image,
-  "description": detailedDescription,
-  "address": {
+  name: CV.basics.name,
+  jobTitle: CV.basics.label,
+  email: CV.basics.email,
+  sameAs: CV.basics.profiles
+    .filter((profile) => !profile.url.startsWith("mailto:"))
+    .map((profile) => profile.url),
+  address: {
     "@type": "PostalAddress",
-    "addressLocality": city,
-    "addressRegion": region,
-    "addressCountry": "US"
+    addressLocality: CV.basics.location.city,
+    addressCountry: CV.basics.location.countryCode,
   },
-  "knowsAbout": CV.skills.map(skill => skill.name),
-  "worksFor": CV.work?.map(work => ({
-    "@type": "Organization",
-    "name": work.name,
-    "position": work.position
-  }))
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": url
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Projects",
-      "item": `${url}#projects`
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "About",
-      "item": `${url}#about`
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "Contact",
-      "item": `${url}#contact`
-    }
-  ]
 };
 ---
 
@@ -96,176 +36,50 @@ const breadcrumbSchema = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={detailedDescription} />
-    <meta name="author" content={name} />
-    <meta name="keywords" content={keywords.join(", ")} />
-    <meta name="geo.region" content="IN-HR" />
-    <meta name="geo.placename" content={city} />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL} />
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
-    
-    <!-- Preload critical assets -->
-    <link rel="preload" as="image" href={image} />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#141513" />
+    <meta name="author" content={CV.basics.name} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={detailedDescription} />
-    <meta property="og:image" content={image} />
-    <meta property="og:site_name" content={`${name}'s Portfolio`} />
-    <meta property="og:locale" content="en_IN" />
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:domain" content={url.split("//")[1] ?? ""} />
-    <meta name="twitter:url" content={url} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={detailedDescription} />
-    <meta name="twitter:image" content={image} />
-    <meta name="twitter:creator" content={CV.basics.profiles.find(p => p.network === 'X / Twitter')?.username} />
-    
-    <!-- Additional meta tags -->
-    <meta name="theme-color" content={theme === 'dark' ? '#1a1a1a' : '#ffffff'} />
-    <meta name="referrer" content="no-referrer" />
-    <meta name="generator" content={Astro.generator} />
-    
-    <!-- Structured Data -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-    
-    {CV?.analyticsCode && <script is:inline src={CV.analyticsCode} />}
-    <Analytics />
-    <meta name="google-site-verification" content="oi4G-5FCwNn5m9MvSyjyBxVatgwi8KT_KtVuC9Pckmg" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_PH" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Lemar's field notes"
+      href="/blog/rss.xml"
+    />
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>{title}</title>
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(person).replace(/</g, "\\u003c")}
+    />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("lemar-motion") === "paused")
+          document.documentElement.dataset.motion = "paused";
+      } catch {}
+    </script>
   </head>
-  <body class="relative bg-skin-fill font-sans">
-    <button id="theme-toggle" class="theme-toggle-button">
-      <Icon name="ri:sun-line" class="w-6 h-6" id="theme-toggle-icon" />
-    </button>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
     <slot />
-    <script src="../scripts/main.ts"></script>
-    <BackgroundArt/>
+    <SiteFooter />
+    <ContactDialog />
+    <div class="binary-trail" data-binary-trail aria-hidden="true"></div>
+    <script src="../scripts/studio.ts"></script>
   </body>
 </html>
-
-<script>
-  const themeToggleButton = document.getElementById('theme-toggle');
-  const themeToggleIcon = document.getElementById('theme-toggle-icon');
-
-  // Function to update the theme
-  function updateTheme(theme: 'light' | 'dark') {
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.removeAttribute('data-theme'); // Ensure data-theme is removed
-    document.documentElement.classList.add(theme);
-    localStorage.setItem('theme', theme);
-
-    // Update the icon
-    if (themeToggleIcon) {
-      themeToggleIcon.setAttribute('name', theme === 'dark' ? 'ri:moon-line' : 'ri:sun-line');
-    }
-  }
-
-  // Event listener for the theme toggle button
-  if (themeToggleButton) {
-    themeToggleButton.addEventListener('click', () => {
-      const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      updateTheme(newTheme);
-    });
-  }
-
-  // Set the initial theme on page load
-  const savedTheme = localStorage.getItem('theme');
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  const initialTheme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : systemTheme;
-  updateTheme(initialTheme);
-
-  // Disable dark mode before printing
-  window.addEventListener('beforeprint', () => {
-    document.documentElement.classList.remove('dark');
-  });
-
-  // Restore dark mode after printing
-  window.addEventListener('afterprint', () => {
-    const currentTheme = localStorage.getItem('theme') || systemTheme;
-    if (currentTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  });
-</script>
-
-<style>
-
-  body{
-    * {
-    @apply rounded-lg;
-    -webkit-user-drag: none;
-    }
-  }
-  
-  a {
-    text-decoration: none;
-  }
-  
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-  
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply text-skin-base font-sans;
-    margin: 0;
-  }
-  
-  p {
-    @apply text-sm text-skin-muted;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  
-  .print {
-    display: none !important;
-  }
-  
-  .dev * {
-    @apply border border-red-500/50 bg-red-500/5;
-  }
-  
-  ::-webkit-scrollbar {
-    width: 2px;
-  }
-  
-  @media print {
-    .print {
-      display: block !important;
-    }
-    
-    astro-dev-toolbar {
-      display: none !important;
-    }
-    
-    article {
-      break-inside: avoid;
-    }
-  }
-</style>

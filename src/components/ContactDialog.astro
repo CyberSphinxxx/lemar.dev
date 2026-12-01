@@ -1,0 +1,63 @@
+---
+import UiIcon from "./UiIcon.astro";
+---
+
+<dialog
+  class="contact-dialog"
+  id="contact-dialog"
+  aria-labelledby="contact-dialog-title"
+  aria-describedby="contact-dialog-description"
+>
+  <div class="contact-dialog-inner">
+    <form method="dialog" class="dialog-close-form">
+      <button class="icon-button" aria-label="Close contact dialog" autofocus
+        ><UiIcon name="ri:close-line" size={24} /></button
+      >
+    </form>
+    <span class="dialog-emblem"
+      ><UiIcon name="ri:chat-smile-3-line" size={32} /></span
+    >
+    <p class="eyebrow">A CONVERSATION STARTS HERE</p>
+    <h2 id="contact-dialog-title">
+      Let’s talk<span class="orange-period">.</span>
+    </h2>
+    <p id="contact-dialog-description">
+      Have a project in mind, a question, or just want to say hello? Pick
+      whichever feels easier.
+    </p>
+    <div class="contact-options">
+      <a href="mailto:johnlemargonzales@gmail.com"
+        ><span class="contact-option-icon"
+          ><UiIcon name="ri:mail-line" size={25} /></span
+        ><span
+          ><strong>Send me an email</strong><span
+            >johnlemargonzales@gmail.com</span
+          ></span
+        ><UiIcon name="ri:external-link-line" size={18} /></a
+      >
+      <a
+        href="https://www.facebook.com/johnlemgonzales/"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><span class="contact-option-icon facebook-icon"
+          ><UiIcon name="ri:facebook-fill" size={26} /></span
+        ><span
+          ><strong>Find me on Facebook</strong><span>John Lemar Gonzales</span
+          ></span
+        ><UiIcon name="ri:external-link-line" size={18} /></a
+      >
+      <a
+        href="https://www.linkedin.com/in/john-lemar-gonzales-28011b28b/"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><span class="contact-option-icon linkedin-icon"
+          ><UiIcon name="ri:linkedin-box-fill" size={26} /></span
+        ><span
+          ><strong>Connect on LinkedIn</strong><span>John Lemar Gonzales</span
+          ></span
+        ><UiIcon name="ri:external-link-line" size={18} /></a
+      >
+    </div>
+    <p class="dialog-note">Choose a channel to continue the conversation.</p>
+  </div>
+</dialog>

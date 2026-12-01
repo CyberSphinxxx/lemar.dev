@@ -1,0 +1,165 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getPublishedPosts, postDate } from "../../lib/blog";
+import type { BlogPost } from "../../lib/blog";
+import UiIcon from "../../components/UiIcon.astro";
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: { post, previous: posts[index + 1], next: posts[index - 1] },
+  }));
+}
+interface Props {
+  post: BlogPost;
+  previous?: BlogPost;
+  next?: BlogPost;
+}
+const { post, previous, next } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} — Lemar Gonzales`}
+  description={post.data.description}
+  ><main id="main" class="shell article-page" tabindex="-1">
+    <header class="article-header" id="top">
+      <a class="breadcrumb" href="/blog/">All notes</a><div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}
+          >{postDate(post.data.pubDate)}</time
+        ><span>{post.minutes} min read</span>
+      </div><h1>{post.data.title}</h1><p>{post.data.description}</p><ul
+        class="post-tags"
+        aria-label="Topics"
+      >
+        {post.data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>{
+        post.data.updatedDate && (
+          <p class="post-updated">Updated {postDate(post.data.updatedDate)}</p>
+        )
+      }{
+        post.data.source && (
+          <a
+            class="article-source"
+            href={post.data.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <UiIcon name="ri:linkedin-box-line" size={18} />
+            {post.data.source.label}
+            <UiIcon name="ri:arrow-right-up-line" size={16} />
+          </a>
+        )
+      }
+    </header>{
+      post.data.cover && (
+        <figure class="article-cover-frame">
+          <a
+            href={post.data.cover.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open the original post image"
+          >
+            <img
+              class="article-cover"
+              src={post.data.cover.src}
+              alt={post.data.cover.alt}
+              width={post.data.cover.width}
+              height={post.data.cover.height}
+              style={
+                post.data.cover.width
+                  ? `--cover-width: ${post.data.cover.width}px`
+                  : undefined
+              }
+            />
+          </a>
+          {post.data.cover.caption && (
+            <figcaption>{post.data.cover.caption}</figcaption>
+          )}
+        </figure>
+      )
+    }
+    <div class="article-layout">
+      {
+        headings.length > 1 && (
+          <aside class="article-toc">
+            <>
+              <p class="eyebrow">IN THIS NOTE</p>
+              <nav aria-label="Article contents">
+                {headings
+                  .filter((h) => h.depth <= 3)
+                  .map((heading) => (
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  ))}
+              </nav>
+            </>
+          </aside>
+        )
+      }<article class="prose"><Content /></article>
+    </div>{
+      post.data.gallery.length > 0 && (
+        <section class="article-gallery" aria-labelledby="gallery-title">
+          <div class="article-gallery-heading">
+            <>
+              <h2 id="gallery-title">
+                More from the post<span class="orange-period">.</span>
+              </h2>
+              <span class="mono">
+                {post.data.gallery.length}{" "}
+                {post.data.gallery.length === 1 ? "image" : "images"}
+              </span>
+            </>
+          </div>
+          <p>
+            Original images from the same post. Open any image for a closer
+            look.
+          </p>
+          <div class="article-photo-grid">
+            {post.data.gallery.map((photo, index) => (
+              <figure>
+                <a
+                  href={photo.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open original image ${index + 2}`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <span class="mono">{String(index + 2).padStart(2, "0")}</span>
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }<nav class="article-neighbors" aria-label="Other posts">
+      {
+        previous ? (
+          <a href={`/blog/${previous.slug}/`}>
+            <span>Older note</span>
+            {previous.data.title}
+          </a>
+        ) : (
+          <a href="/blog/">All notes</a>
+        )
+      }{
+        next && (
+          <a href={`/blog/${next.slug}/`}>
+            <span>Newer note</span>
+            {next.data.title}
+          </a>
+        )
+      }
+    </nav>
+  </main></Layout
+>

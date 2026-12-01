@@ -1,0 +1,105 @@
+---
+import { experienceGroups, formatDate } from "../data/experience";
+import UiIcon from "./UiIcon.astro";
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const groups = compact ? experienceGroups.slice(0, 3) : experienceGroups;
+const OrganizationHeading = compact ? "h3" : "h2";
+const RoleHeading = compact ? "h4" : "h3";
+---
+
+<ol class:list={["career-timeline", { "career-timeline-compact": compact }]}>
+  {
+    groups.map((group) => (
+      <li class="timeline-organization" id={compact ? undefined : group.id}>
+        <span class="timeline-node">
+          <UiIcon name={group.icon} size={21} />
+        </span>
+        <div class="organization-heading">
+          <>
+            <div>
+              <>
+                <p class="eyebrow">{group.context}</p>
+                <OrganizationHeading class="organization-title">
+                  {group.name}
+                </OrganizationHeading>
+                <p class="organization-fullname">{group.fullName}</p>
+              </>
+            </div>
+            <span class="organization-period mono">{group.period}</span>
+          </>
+        </div>
+        <ol class="organization-roles">
+          {group.roles.map((role) => (
+            <li class="timeline-role">
+              <div class="timeline-role-heading">
+                <RoleHeading class="role-title">{role.position}</RoleHeading>
+                <span>
+                  {formatDate(role.startDate)} —{" "}
+                  {role.endDate ? formatDate(role.endDate) : "Present"}
+                </span>
+              </div>
+              {compact && <p>{role.narrative}</p>}
+              {!compact && (
+                <>
+                  <p class="role-location">
+                    <UiIcon name="ri:map-pin-line" size={15} />
+                    {role.location} · {role.location_type}
+                  </p>
+                  {role.responsibilities.length > 0 && (
+                    <ul class="role-responsibilities">
+                      {role.responsibilities.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {role.achievement && (
+                    <p class="role-achievement">
+                      <UiIcon name="ri:trophy-line" size={20} />
+                      <span>{role.achievement}</span>
+                    </p>
+                  )}
+                  {Object.keys(role.skills).length > 0 && (
+                    <ul
+                      class="project-stack"
+                      aria-label="Tools used in this role"
+                    >
+                      {Object.keys(role.skills).map((tool) => (
+                        <li>{tool}</li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+        {group.achievements && (
+          <ul
+            class="organization-achievements"
+            aria-label={`${group.name} team achievements`}
+          >
+            {group.achievements.map((achievement) => (
+              <li>
+                <a
+                  href={achievement.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <UiIcon name="ri:trophy-line" size={21} />
+                  <span>
+                    <strong>{achievement.title}</strong>
+                    <span>{achievement.description}</span>
+                  </span>
+                  <UiIcon name="ri:arrow-right-up-line" size={17} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>

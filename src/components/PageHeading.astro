@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+const { eyebrow, title, description } = Astro.props;
+---
+
+<header class="page-heading" id="top">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+  </nav><p class="eyebrow">{eyebrow}</p><h1>
+    {title}<span class="orange-period">.</span>
+  </h1><p class="page-description">{description}</p><slot />
+</header>

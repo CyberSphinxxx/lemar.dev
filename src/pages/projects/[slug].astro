@@ -1,0 +1,204 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectMedia from "../../components/ProjectMedia.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { projects } from "../../data/projects";
+import type { Project } from "../../data/projects";
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const hasLiveSite = project.url && !project.url.includes("github.com");
+const media = project.media[0];
+---
+
+<Layout
+  title={`${project.name} — Lemar Gonzales`}
+  description={project.description}
+>
+  <main id="main" class="project-page shell" tabindex="-1">
+    <header class="project-hero" id="top">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/projects/">All projects</a><span aria-hidden="true">/</span
+        ><span aria-current="page">{project.name}</span>
+      </nav><p class="eyebrow">{project.category}</p><h1>
+        {project.name}<span class="orange-period">.</span>
+      </h1><p class="project-tagline serif-word">{project.tagline}</p>{
+        project.status && (
+          <p class="project-status">
+            <UiIcon name="ri:information-line" size={17} />
+            {project.status}
+          </p>
+        )
+      }<div class="project-hero-bottom">
+        <ul class="project-stack" aria-label="Technologies used">
+          {Object.keys(project.stack).map((tech) => <li>{tech}</li>)}
+        </ul><div class="project-links">
+          {
+            hasLiveSite && (
+              <a
+                class="button button-primary"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit website
+                <UiIcon name="ri:external-link-line" size={18} />
+              </a>
+            )
+          }{
+            project.github && (
+              <a
+                class="button button-outline"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View source
+                <UiIcon name="ri:github-line" size={19} />
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+    <figure class="project-cover">
+      <ProjectMedia project={project} full />{
+        media && (
+          <figcaption>
+            <>
+              <p>{media.caption}</p>
+              <div>
+                <>
+                  <a href={media.src} target="_blank" rel="noopener noreferrer">
+                    Open full image
+                  </a>
+                  <a
+                    href={media.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Image source
+                    <UiIcon name="ri:external-link-line" size={13} />
+                  </a>
+                </>
+              </div>
+            </>
+          </figcaption>
+        )
+      }
+    </figure>
+    <div class="project-story">
+      <aside class="project-story-aside">
+        <p class="eyebrow">PROJECT NOTES</p><nav aria-label="On this page">
+          <a href="#overview">The overview</a><a href="#build-notes"
+            >{
+              project.slug === "magicgardenbot"
+                ? "The story & lessons"
+                : "Inside the build"
+            }</a
+          ><a href="#stack">The stack</a>
+        </nav>
+      </aside><div class="project-story-content">
+        <section id="overview">
+          <p class="eyebrow">THE OVERVIEW</p><h2>
+            {
+              project.slug === "magicgardenbot"
+                ? "An experiment, and a change of direction."
+                : "What’s the idea?"
+            }
+          </h2><p class="story-lede">{project.overview}</p><div
+            class="project-focus"
+          >
+            <span class="mono">THE FOCUS</span><p>{project.focus}</p>
+          </div>
+        </section><section id="build-notes">
+          <p class="eyebrow">
+            {
+              project.slug === "magicgardenbot"
+                ? "THE STORY & LESSONS"
+                : "INSIDE THE BUILD"
+            }
+          </p><h2>
+            {
+              project.slug === "magicgardenbot"
+                ? "Knowing when to change course."
+                : "A closer look."
+            }
+          </h2><div class="build-notes">
+            {
+              project.notes.map((note) => (
+                <article>
+                  <>
+                    <h3>{note.title}</h3>
+                    <p>{note.body}</p>
+                  </>
+                </article>
+              ))
+            }
+          </div>
+        </section>{
+          project.media.length > 1 && (
+            <section
+              class="project-gallery"
+              aria-label="More project screenshots"
+            >
+              {project.media.slice(1).map((item) => (
+                <figure>
+                  <a href={item.src} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      width="1080"
+                      height="2400"
+                    />
+                  </a>
+                  <figcaption>
+                    {item.caption}
+                    <a
+                      href={item.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Image source
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </section>
+          )
+        }<section id="stack">
+          <p class="eyebrow">THE STACK</p><h2>What it’s built with.</h2><ul
+            class="detail-stack"
+          >
+            {
+              Object.entries(project.stack).map(([tech, icon]) => (
+                <li>
+                  {icon && <UiIcon name={icon} size={23} />}
+                  <span>{tech}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+    <section class="next-project" aria-labelledby="next-title">
+      <div>
+        <p class="eyebrow">KEEP EXPLORING</p><h2 id="next-title">
+          <a href={`/projects/${next.slug}/`}
+            >{next.name}<span class="orange-period">.</span></a>
+        </h2><p>{next.tagline}</p>
+      </div><a class="button button-outline" href={`/projects/${next.slug}/`}
+        >Next project<UiIcon name="ri:folder-3-line" size={19} /></a>
+    </section>
+  </main>
+</Layout>

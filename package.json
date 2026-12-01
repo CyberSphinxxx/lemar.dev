@@ -3,6 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "predev": "node scripts/sync-icons.mjs",
+    "prebuild": "node scripts/sync-icons.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:blog-build": "node scripts/verify-blog-build.mjs",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",

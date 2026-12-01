@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import ToolsGrid from "../components/ToolsGrid.astro";
+import { skillGroups, visionTools } from "../data/skills";
+---
+
+<Layout
+  title="Skills & tools — Lemar Gonzales"
+  description="The tools John Lemar Gonzales uses for web applications, AI, computer vision, design, and development workflows."
+>
+  <main id="main" class="shell" tabindex="-1">
+    <PageHeading
+      eyebrow="THE WORKING TOOLBOX"
+      title="Skills & tools"
+      description="Different problems call for different tools. Here’s what I use and where it fits in my work."
+    />
+    <nav class="section-index" aria-label="Tool categories">
+      {
+        skillGroups.map((group, i) => <a href={`#tools-${i}`}>{group.name}</a>)
+      }<a href="#vision">AI & vision</a>
+    </nav>
+    <div class="tool-directory">
+      {
+        skillGroups.map((group, i) => (
+          <section class="tool-category" id={`tools-${i}`}>
+            <>
+              <div class="tool-category-heading">
+                <>
+                  <h2>{group.name}</h2>
+                  <p>{group.description}</p>
+                </>
+              </div>
+              <ToolsGrid tools={group.tools} detailed />
+            </>
+          </section>
+        ))
+      }<section class="tool-category" id="vision">
+        <div class="tool-category-heading">
+          <h2>AI & computer vision</h2><p>
+            Local models, transcription, and making sense of visual input.
+          </p>
+        </div><ToolsGrid tools={visionTools} detailed />
+      </section>
+    </div>
+  </main>
+</Layout>

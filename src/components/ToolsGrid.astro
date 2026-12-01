@@ -1,0 +1,26 @@
+---
+import UiIcon from "./UiIcon.astro";
+import type { Tool } from "../data/skills";
+interface Props {
+  tools: Tool[];
+  detailed?: boolean;
+}
+const { tools, detailed = false } = Astro.props;
+---
+
+<ul
+  class:list={["tools-grid", { "tools-grid-detailed": detailed }]}
+  aria-label="Tools and technologies"
+>
+  {
+    tools.map((tool) => (
+      <li>
+        <span class="tool-logo" style={`color: ${tool.color}`}>
+          <UiIcon name={tool.icon} size={32} />
+        </span>
+        <span class="tool-name">{tool.name}</span>
+        {detailed && <span class="tool-use">{tool.use}</span>}
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import BlogExplorer from "../../components/BlogExplorer.astro";
+import { getPublishedPosts, BLOG_PAGE_SIZE } from "../../lib/blog";
+const posts = await getPublishedPosts();
+---
+
+<Layout
+  title="Blog & field notes — Lemar Gonzales"
+  description="Project stories, things learned, and field notes from John Lemar Gonzales."
+  ><main id="main" class="shell blog-page" tabindex="-1">
+    <PageHeading
+      eyebrow="NOTES FROM THE WORKSPACE"
+      title="Blog"
+      description="A place for the story behind the build. Things learned, questions followed, and decisions worth writing down."
+    />
+    <BlogExplorer posts={posts} initialPosts={posts.slice(0, BLOG_PAGE_SIZE)}
+      >{
+        posts.length > BLOG_PAGE_SIZE && (
+          <nav class="pagination" aria-label="Blog pagination">
+            <>
+              <span>Page 1 of {Math.ceil(posts.length / BLOG_PAGE_SIZE)}</span>
+              <a class="button button-outline" href="/blog/page/2/">
+                Older posts
+              </a>
+            </>
+          </nav>
+        )
+      }</BlogExplorer
+    >
+  </main></Layout
+>

@@ -1,0 +1,60 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { projects } from "../../data/projects";
+---
+
+<Layout
+  title="Projects — Lemar Gonzales"
+  description="Web apps, academic tools, computer vision experiments, and game systems built by John Lemar Gonzales."
+  ><main id="main" class="shell project-directory" tabindex="-1">
+    <PageHeading
+      eyebrow="BUILT, EXPLORED & LEARNED FROM"
+      title="Projects"
+      description="The working collection. Web applications, student tools, computer vision, and a few experiments that went somewhere unexpected."
+    />
+    <div data-projects-index>
+      <div class="project-controls">
+        <div class="project-filters" role="group" aria-label="Project category">
+          {
+            [
+              { id: "all", label: "All work" },
+              { id: "web", label: "Web apps" },
+              { id: "ai", label: "AI & vision" },
+              { id: "games", label: "Games & systems" },
+              { id: "mobile", label: "Mobile" },
+            ].map((item) => (
+              <button
+                type="button"
+                data-filter={item.id}
+                aria-pressed={item.id === "all"}
+              >
+                {item.label}
+              </button>
+            ))
+          }
+        </div><label class="project-search"
+          ><UiIcon name="ri:search-line" size={19} /><span class="sr-only"
+            >Search projects</span
+          ><input
+            type="search"
+            placeholder="Name, tool, or idea…"
+            data-project-search
+          /></label>
+      </div><p class="project-count" aria-live="polite" data-project-count>
+        Showing {projects.length} projects
+      </p><div class="project-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div><div class="project-empty" data-project-empty hidden>
+        <h2>No projects found.</h2><p>
+          Try a different name or technology.
+        </p><button
+          class="button button-outline"
+          type="button"
+          data-project-reset>Clear search and filters</button>
+      </div>
+    </div>
+  </main></Layout
+>

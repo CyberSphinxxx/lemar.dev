@@ -1,0 +1,62 @@
+---
+import type { Project } from "../data/projects";
+import UiIcon from "./UiIcon.astro";
+interface Props {
+  project: Project;
+  full?: boolean;
+}
+const { project, full = false } = Astro.props;
+const media = project.media[0];
+---
+
+{
+  media ? (
+    <div
+      class:list={[
+        "project-media",
+        {
+          "project-media-phone": media.layout === "phone",
+          "project-media-full": full,
+        },
+      ]}
+    >
+      <img
+        src={media.src}
+        alt={media.alt}
+        loading="lazy"
+        decoding="async"
+        width={media.layout === "phone" ? 1080 : 1440}
+        height={media.layout === "phone" ? 2400 : 900}
+      />
+      {media.layout === "phone" && (
+        <div class="phone-media-copy">
+          <span class="eyebrow">LAFINA / IN THE APP</span>
+          <strong>
+            A little more
+            <br />
+            order in the day.
+          </strong>
+          <span>Voice · Calendar · Notes</span>
+        </div>
+      )}
+    </div>
+  ) : (
+    <div class="project-text-cover">
+      <>
+        <UiIcon
+          name={
+            project.kind === "games"
+              ? "ri:gamepad-line"
+              : project.kind === "ai"
+                ? "ri:cpu-line"
+                : "ri:code-s-slash-line"
+          }
+          size={44}
+        />
+        <span class="eyebrow">{project.status ?? project.category}</span>
+        <strong>{project.name}</strong>
+        <span>{project.tagline}</span>
+      </>
+    </div>
+  )
+}

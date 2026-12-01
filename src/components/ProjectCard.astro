@@ -1,0 +1,33 @@
+---
+import type { Project } from "../data/projects";
+import ProjectMedia from "./ProjectMedia.astro";
+import UiIcon from "./UiIcon.astro";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article
+  class="project-card"
+  data-category={project.kind}
+  data-search={`${project.name} ${project.category} ${project.description} ${Object.keys(project.stack).join(" ")}`.toLowerCase()}
+>
+  <a
+    class="project-art-link"
+    href={`/projects/${project.slug}/`}
+    aria-label={`Explore ${project.name}`}
+    ><ProjectMedia project={project} /><span class="project-open"
+      >Read project<UiIcon name="ri:add-line" size={17} /></span
+    ></a
+  >
+  <div class="project-card-heading">
+    <h3><a href={`/projects/${project.slug}/`}>{project.name}</a></h3><span
+      class="project-category">{project.category}</span>
+  </div><p>{project.tagline}</p><ul
+    class="project-stack"
+    aria-label={`${project.name} technologies`}
+  >
+    {Object.keys(project.stack).map((tech) => <li>{tech}</li>)}
+  </ul>
+</article>

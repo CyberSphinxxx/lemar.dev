@@ -1,0 +1,24 @@
+---
+import localIcons from "../data/ui-icons.json";
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const icons: Record<string, { body: string; width: number; height: number }> =
+  localIcons;
+const icon = icons[name];
+if (!icon) throw new Error(`Unknown icon "${name}"`);
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox={`0 0 ${icon.width} ${icon.height}`}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  set:html={icon.body}
+/>
