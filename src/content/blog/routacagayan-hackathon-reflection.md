@@ -52,20 +52,60 @@
       "width": 480,
       "height": 320
     }
-  ]
+  ],
+  "story": {
+    "kind": "process",
+    "tone": "mint",
+    "marker": "COMMUTER → ROUTE",
+    "title": "Three questions to build around",
+    "summary": "RoutaCagayan’s prototype started with the decisions a local commuter needs to make.",
+    "points": [
+      {
+        "label": "Which jeepney?",
+        "text": "Identify the ride that fits the destination."
+      },
+      {
+        "label": "Where to board?",
+        "text": "Give the route a usable starting point."
+      },
+      {
+        "label": "How to get there?",
+        "text": "Connect those choices into a journey."
+      }
+    ],
+    "format": "Build log"
+  },
+  "related": [
+    "routacagayan-aws-mini-hackathon",
+    "gemini-antigravity-first-impressions"
+  ],
+  "galleryStyle": "spread",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-Our team became champions of the AWS: Building Beyond Vibe Coding Mini Hackathon. We had two hours at the DICT Office in Cagayan de Oro to solve a real-world problem and build a working prototype.
+Our team became champions of the **AWS: Building Beyond Vibe Coding Mini Hackathon**. We had two hours at the DICT Office in Cagayan de Oro to solve a real-world problem and turn the idea into a working prototype.
+
+This follow-up looks at the part of the experience I wanted to carry forward: the way we framed the problem before building RoutaCagayan.
 
 ## Start with the commuter
 
-We built RoutaCagayan, a mobile-first web app to help local commuters work out which jeepney to ride, where to board, and how to reach their destination. It gave us a specific problem to focus on within a very short build window.
+RoutaCagayan is a mobile-first web app built around a familiar local question: which jeepney should I ride? That quickly leads to two more questions—where to board, and how to reach the destination.
 
-## Requirements before implementation
+Those questions gave the project a clear center. A route becomes useful when someone can connect it to an actual decision. Naming the decisions also helped describe what the prototype needed to communicate within a short build window.
 
-We worked with Kiro, an AI-powered IDE focused on spec-driven development. Before writing code, we defined our requirements, planned the architecture, and broke the work into development tasks.
+The mobile-first direction belongs to that same problem framing. The person working out a trip needs a readable, usable interface. Our hackathon work gave that idea a prototype to discuss and improve.
 
-It was fun to see how much could come together in two hours. The experience also reinforced something I wanted to share in this follow-up: AI-assisted development is about understanding the problem and building something useful, as well as working quickly.
+## Give the build a specification
 
-Thank you to my teammates, the organizers, and the speakers. I am looking forward to improving RoutaCagayan.
+We worked with Kiro, an AI-powered IDE focused on spec-driven development. Our sequence was to define requirements, plan the architecture, and divide the work into development tasks before implementation.
+
+That ordering was the memorable part. A requirement names what should happen. An architecture gives the work a structure. Tasks make the structure actionable. In a two-hour challenge, writing those things down gives the team something concrete to work toward and discuss.
+
+## What I took away
+
+Seeing the prototype come together so quickly was rewarding. The experience reinforced the point I made in the original update: AI-assisted development still depends on understanding the problem and building something useful around it.
+
+The win is one part of the record. The more reusable part is the habit of asking clear questions before starting implementation. I thanked my teammates, the organizers, and the speakers, and shared my interest in improving RoutaCagayan further.
+
+The [earlier build announcement](/blog/routacagayan-aws-mini-hackathon/) records the result and working sequence. These photos preserve the team and the hackathon setting around that prototype.

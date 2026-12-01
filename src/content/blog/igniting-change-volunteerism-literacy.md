@@ -40,16 +40,56 @@
       "width": 480,
       "height": 640
     }
-  ]
+  ],
+  "story": {
+    "kind": "notebook",
+    "tone": "sand",
+    "marker": "LEARN → CONTRIBUTE",
+    "title": "A training experience connected to service",
+    "summary": "Igniting Change brought volunteerism, gender sensitivity, and a reading-literacy activity into the same experience.",
+    "points": [
+      {
+        "label": "Training",
+        "text": "Volunteerism and Gender Equity in Extension Services, held in Cagayan de Oro."
+      },
+      {
+        "label": "Community activity",
+        "text": "Teaching children about reading literacy at Iponan Elementary School."
+      },
+      {
+        "label": "Opportunity",
+        "text": "An experience I thanked Google Developer Student Clubs USTP for supporting."
+      }
+    ],
+    "format": "Event notes"
+  },
+  "related": [
+    "scouting-service-december-2019",
+    "sonder-2025-practical-perspectives"
+  ],
+  "galleryStyle": "spread",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-I joined Igniting Change: Volunteerism and Gender Equity in Extension Services in Cagayan de Oro City. The original post records the event dates as December 2–4.
+I joined **Igniting Change: Volunteerism and Gender Equity in Extension Services** in Cagayan de Oro. My original post records the event dates as **December 2–4**, and describes the chance to learn about volunteerism and gender sensitivity.
 
-## Learning through service
+The experience also included an opportunity to teach children at **Iponan Elementary School** about the importance of reading literacy. That was the part I described as especially rewarding.
 
-The training introduced me to perspectives on volunteerism and gender sensitivity. I learned from the speakers and had the opportunity to teach children at Iponan Elementary School about the importance of reading literacy.
+## Put learning in a community setting
 
-That chance to take part in a literacy activity was especially rewarding. I thanked Google Developer Student Clubs USTP for making the opportunity possible, and for the chance to grow while giving back to the community.
+The training introduced perspectives through the speakers and experts involved. The literacy activity added a different setting for participation: working with children around a subject that matters in their everyday learning.
 
-The original photos are collected below.
+Those parts fit together in the way I wrote about the experience. I was grateful for what I learned and for the chance to give back. The classroom activity made the community part of the training tangible: a subject to share, children to engage with, and a reason to contribute.
+
+## Contribution beyond the technical role
+
+Much of this portfolio is about software, technical projects, and student developer teams. This entry gives another view of community work. The contribution described here was a reading-literacy activity, with attention directed toward the people taking part.
+
+It sits alongside my scouting and mentorship experience, while remaining a distinct event with its own context. The [About page](/about/) connects those different parts of my work without treating every experience as a technical project.
+
+## Keep the people and the occasion visible
+
+The album includes the group photograph and the additional images shared with the update. They preserve the setting around a short reflection that might otherwise become only an event title and a date.
+
+I thanked **Google Developer Student Clubs USTP** for making the opportunity possible. That gratitude is still the right ending for the story: an opportunity to grow, to learn from other people, and to contribute through a community activity.

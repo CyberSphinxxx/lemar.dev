@@ -1,0 +1,224 @@
+---
+import type { BlogPost } from "../lib/blog";
+interface Props {
+  story: NonNullable<BlogPost["data"]["story"]>;
+}
+const { story } = Astro.props;
+---
+
+<section
+  class="story-feature"
+  data-kind={story.kind}
+  data-tone={story.tone}
+  aria-labelledby="story-feature-title"
+>
+  <header class="story-feature-heading">
+    <p class="mono story-format">{story.format}</p>
+    <h2 id="story-feature-title">{story.title}</h2>
+    <p class="story-feature-summary">{story.summary}</p>
+  </header>
+  <div class="story-feature-content">
+    <span class="story-marker" aria-hidden="true">{story.marker}</span>
+    <ol class="story-points">
+      {
+        story.points.map((point, index) => (
+          <li>
+            <span class="story-point-index mono" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <>
+                <h3>{point.label}</h3>
+                <p>{point.text}</p>
+              </>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story-feature {
+    --story-accent: var(--accent);
+    --story-tint: #fb784f0a;
+    border-block: 1px solid var(--line);
+    border-top: 2px solid var(--story-accent);
+    background: var(--story-tint);
+    padding: clamp(22px, 4vw, 36px);
+    margin-bottom: 42px;
+    overflow-wrap: anywhere;
+  }
+  .story-feature[data-tone="mint"] {
+    --story-accent: #b8cf9e;
+    --story-tint: #b8cf9e08;
+  }
+  .story-feature[data-tone="sky"] {
+    --story-accent: #a5c9e0;
+    --story-tint: #a5c9e008;
+  }
+  .story-feature[data-tone="plum"] {
+    --story-accent: #d7b9d2;
+    --story-tint: #d7b9d208;
+  }
+  .story-feature[data-tone="sand"] {
+    --story-accent: #dfc38d;
+    --story-tint: #dfc38d08;
+  }
+  .story-format {
+    color: var(--story-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    max-width: 24ch;
+  }
+  .story-feature-summary {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    margin-top: 16px;
+  }
+  .story-feature-content {
+    margin-top: 30px;
+  }
+  .story-marker {
+    display: block;
+    color: var(--story-accent);
+    font-family: var(--mono);
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.065em;
+    margin-bottom: 26px;
+  }
+  .story-points {
+    display: grid;
+    gap: 22px;
+  }
+  .story-points > li {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .story-point-index {
+    color: var(--story-accent);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+  }
+  .story-points p {
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  [data-kind="process"] .story-marker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 15px;
+  }
+  [data-kind="process"] .story-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  [data-kind="process"] .story-points > li {
+    display: block;
+    border-top: 1px solid var(--story-accent);
+    padding-top: 14px;
+  }
+  [data-kind="process"] .story-point-index {
+    display: block;
+    margin-bottom: 14px;
+  }
+  [data-kind="milestone"] .story-feature-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 28px;
+  }
+  [data-kind="milestone"] .story-marker {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  [data-kind="notebook"] {
+    border-top-width: 1px;
+    border-inline-start: 3px solid var(--story-accent);
+  }
+  [data-kind="notebook"] .story-marker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+  [data-kind="notebook"] .story-points > li {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  [data-kind="archive"] .story-marker {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 400;
+  }
+  [data-kind="archive"] .story-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+    border-top: 1px dashed var(--line);
+    padding-top: 24px;
+  }
+  [data-kind="archive"] .story-point-index {
+    display: none;
+  }
+  [data-kind="study"] {
+    background-color: var(--canvas);
+    background-image:
+      linear-gradient(var(--story-tint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--story-tint) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  [data-kind="study"] .story-marker {
+    font-family: Georgia, serif;
+    font-style: italic;
+    border: 1px solid var(--line);
+    padding: 24px 18px;
+    text-align: center;
+  }
+  [data-kind="study"] .story-points > li {
+    background: var(--canvas);
+    padding: 10px 0;
+  }
+  @media (max-width: 600px) {
+    [data-kind="process"] .story-points,
+    [data-kind="milestone"] .story-feature-content,
+    [data-kind="archive"] .story-points {
+      grid-template-columns: 1fr;
+    }
+    [data-kind="process"] .story-points > li {
+      display: flex;
+      gap: 16px;
+    }
+    [data-kind="milestone"] .story-marker {
+      margin-bottom: 0;
+    }
+    [data-kind="milestone"] .story-feature-content {
+      gap: 20px;
+    }
+    .story-marker {
+      font-size: 2.7rem;
+    }
+  }
+  @media print {
+    .story-feature {
+      background: transparent;
+      break-inside: avoid;
+    }
+  }
+</style>

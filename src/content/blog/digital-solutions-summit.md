@@ -112,16 +112,58 @@
       "width": 480,
       "height": 360
     }
-  ]
+  ],
+  "story": {
+    "kind": "notebook",
+    "tone": "mint",
+    "marker": "LISTEN / ASK / REFINE",
+    "title": "Participating in the conversation around research",
+    "summary": "At the Digital Solutions Summit, I attended as a participant and offered suggestions to researchers presenting their projects.",
+    "points": [
+      {
+        "label": "Listen",
+        "text": "Understand the project and the problem being presented."
+      },
+      {
+        "label": "Discuss",
+        "text": "Contribute a perspective from outside the research team."
+      },
+      {
+        "label": "Refine",
+        "text": "Make room for ideas to develop through conversation."
+      }
+    ],
+    "format": "Event notes"
+  },
+  "related": [
+    "coral-vision-ieee-hackathon-2025",
+    "u-ignite-2025-sessions"
+  ],
+  "galleryStyle": "spread",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-I attended the Digital Solutions Summit at the University of Science and Technology as a participant. It was an opportunity to see researchers present their projects and contribute suggestions during the discussions.
+I attended the **Digital Solutions Summit at the University of Science and Technology** as a participant. Alongside listening to the presentations, I offered suggestions to researchers sharing their projects.
 
-## A place to exchange ideas
+My original reflection focused on that opportunity to contribute thoughts and see ideas being developed. The full album here preserves the event as I shared it, including the people and the setting around the research presentations.
 
-Seeing ideas take shape, and being able to offer thoughts on refining them, reminded me why I enjoy technology and research. Collaboration and creativity were a large part of the experience.
+## Participate through attention and questions
 
-Thank you to the organizers and participants for the event. I was interested to see how the projects would evolve and make an impact.
+There is a useful role for someone encountering a project from outside the team. Listening closely can reveal which parts of the explanation are clear, which questions remain, and where a different perspective might help.
 
-The full original photo set is included below.
+The questions I would bring to that kind of discussion are straightforward: what problem is the project addressing, who is it for, and how does the proposed solution fit that setting? These are reflection prompts for the reader, rather than a reconstructed list of comments I gave at the summit.
+
+## Give ideas room to develop
+
+I wrote about collaboration, creativity, and the experience of seeing researchers bring their ideas to life. Sharing a suggestion is a small part of that process. The research team still carries the work forward and decides how to respond to the input around it.
+
+My part in the summit was to participate in those conversations and contribute suggestions. The projects and the work of developing them belonged to the researchers presenting them.
+
+## Connect the event to the wider work
+
+Research also appears elsewhere in this portfolio. The [Coral Vision project](/projects/coral-vision/) connects computer vision to a coral-health question, while the [experience timeline](/experience/#liceo) includes a Roblox-based museum virtual tour. Those projects have their own records and scopes.
+
+This summit entry captures the other side of that interest: learning about work being presented by others and taking part in the discussion around it.
+
+I thanked the organizers and participants for an inspiring experience and expressed interest in seeing how the ideas would evolve. Keeping the photos with that reflection preserves both the technical curiosity and the people who gave it a setting.

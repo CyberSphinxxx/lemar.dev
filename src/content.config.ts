@@ -14,6 +14,36 @@ const blog = defineCollection({
       .optional(),
     tags: z.array(z.string().min(1)).default([]),
     draft: z.boolean().default(true),
+    story: z
+      .object({
+        kind: z.enum(["process", "milestone", "notebook", "archive", "study"]),
+        format: z.enum([
+          "Build log",
+          "Event notes",
+          "Photo journal",
+          "Learning note",
+          "Creative study",
+        ]),
+        tone: z.enum(["orange", "mint", "sky", "plum", "sand"]),
+        marker: z.string().min(1).max(30),
+        title: z.string().min(1).max(120),
+        summary: z.string().min(1).max(300),
+        points: z
+          .array(
+            z.object({
+              label: z.string().min(1).max(70),
+              text: z.string().min(1).max(220),
+            }),
+          )
+          .min(2)
+          .max(4),
+      })
+      .optional(),
+    galleryStyle: z.enum(["grid", "spread", "sequence"]).default("grid"),
+    related: z
+      .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+      .max(3)
+      .default([]),
     source: z
       .object({
         url: z.string().url(),

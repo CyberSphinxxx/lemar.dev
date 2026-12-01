@@ -39,6 +39,8 @@ The blog includes 29 entries adapted from Lemar’s own LinkedIn posts, with 160
 
 Every listing page includes full-archive search and a topic filter generated from published tags. Search matches titles, descriptions, tags, and article text; both controls combine and persist in `q` and `topic` URL parameters. Clearing restores the current paginated view. Without JavaScript, the static archive and pagination remain available. New published posts and topics are indexed automatically at build time.
 
+The imported entries now include expanded narratives, optional visual briefs, and related reading. The original import records under `.design/` remain the provenance baseline; the published Markdown is the editable source. Do not rerun the one-time LinkedIn importer over edited posts.
+
 Copy `src/content/blog/first-post.md` to a new Markdown file in that directory. Keep the sample as a draft. Frontmatter is validated by `src/content.config.ts`:
 
 ```yaml
@@ -57,6 +59,31 @@ Write the article below the frontmatter. The page supplies the main heading; sta
 Set `draft: false` when ready. Drafts and future-dated posts are excluded from pages and RSS. This is a static site: a scheduled post becomes visible on the next build after its date, so schedule a hosting rebuild if you need timed publication. The first six entries appear on `/blog/`; older entries paginate automatically. Articles include reading time, a contents list, and previous/next navigation. The feed is `/blog/rss.xml`.
 
 Set the `SITE_URL` build environment variable to the verified public portfolio URL so canonical links and RSS use the correct origin. Use the same production URL for preview builds. Without it, the generated feed falls back to Astro’s build URL origin.
+
+### Optional article presentation
+
+For a more distinctive article, add a `story` visual brief:
+
+```yaml
+story:
+  kind: process
+  format: Build log
+  tone: mint
+  marker: QUESTION → PROTOTYPE
+  title: The decisions behind the build
+  summary: A short introduction to this visual.
+  points:
+    - label: Problem
+      text: The specific question this project addresses.
+    - label: Approach
+      text: The documented approach to the work.
+    - label: Outcome
+      text: The result supported by the project record.
+galleryStyle: spread
+related: [another-published-post-slug]
+```
+
+Visual kinds are `process`, `milestone`, `notebook`, `archive`, and `study`. Tones are `orange`, `mint`, `sky`, `plum`, and `sand`; formats are `Build log`, `Event notes`, `Photo journal`, `Learning note`, and `Creative study`. Briefs accept two to four points. `galleryStyle` accepts `grid`, `spread`, or `sequence`; full frames are retained and source images are not enlarged beyond their available width. Up to three `related` slugs resolve against published entries. These fields are optional, so ordinary Markdown posts still work. Search and reading time include the visual brief text.
 
 ## Cloudflare Pages
 
@@ -87,9 +114,12 @@ npm test
 npm run test:blog-build
 npm run build
 node scripts/verify-site.mjs
+node scripts/verify-blog-content.mjs
 ```
 
 The blog integration check creates temporary fixtures and isolated output, verifies publication, pagination, article navigation, and RSS, then removes its own fixtures. It does not publish the example or replace `dist/`.
+
+The content audit checks the imported archive against its provenance manifest: all 29 routes, visual briefs, related reading, full-text indexing, original source URLs and posting dates, all 160 images in their original order, and RSS inclusion.
 
 Fonts are served locally, with their open-source licenses in `public/fonts/`. No new runtime dependencies were added for the redesign.
 

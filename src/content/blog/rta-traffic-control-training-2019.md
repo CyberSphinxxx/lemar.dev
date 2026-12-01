@@ -24,15 +24,17 @@
   "gallery": [
     {
       "src": "/blog/rta-traffic-control-training-2019/02.webp",
-      "alt": "Traffic control and operations training — original LinkedIn image 2",
+      "alt": "A blue public-transport vehicle and participants on the street.",
       "width": 480,
-      "height": 227
+      "height": 227,
+      "caption": "A blue public-transport vehicle and participants on the street."
     },
     {
       "src": "/blog/rta-traffic-control-training-2019/03.webp",
-      "alt": "Traffic control and operations training — original LinkedIn image 3",
+      "alt": "Participants positioned along the roadway during the training.",
       "width": 480,
-      "height": 227
+      "height": 227,
+      "caption": "Participants positioned along the roadway during the training."
     },
     {
       "src": "/blog/rta-traffic-control-training-2019/04.webp",
@@ -84,16 +86,61 @@
     },
     {
       "src": "/blog/rta-traffic-control-training-2019/12.webp",
-      "alt": "Traffic control and operations training — original LinkedIn image 12",
+      "alt": "An indoor gathering with a seated audience.",
       "width": 480,
-      "height": 227
+      "height": 227,
+      "caption": "An indoor gathering with a seated audience."
     }
-  ]
+  ],
+  "story": {
+    "kind": "archive",
+    "tone": "sky",
+    "marker": "03 AUG 2019",
+    "title": "Training in a public setting",
+    "summary": "The original caption identifies Traffic Control and Operations Training in collaboration with the RTA.",
+    "points": [
+      {
+        "label": "Occasion",
+        "text": "Traffic Control and Operations Training."
+      },
+      {
+        "label": "Date",
+        "text": "August 3, 2019, recorded with the original album."
+      },
+      {
+        "label": "Setting",
+        "text": "A city street, with the training taking place around everyday traffic."
+      }
+    ],
+    "format": "Photo journal"
+  },
+  "related": [
+    "scouting-service-december-2019",
+    "scouting-month-celebration-2019"
+  ],
+  "galleryStyle": "spread",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-These photographs record Traffic Control and Operations Training in collaboration with the RTA, identified in my original caption as the Road Transport Authority.
+This photo set records **Traffic Control and Operations Training in collaboration with the RTA** on **August 3, 2019**. The original caption names the training and the date, with an accompanying link.
 
-The activity date in that caption is **August 3, 2019**. The LinkedIn post was shared later; its posting date is shown above.
+The twelve photographs preserve an activity that happened in a public setting rather than on a camp obstacle course. That difference gives the album its own place in the scouting archive.
 
-[View the link shared with the original post](https://lnkd.in/e_s_jREb).
+## The street is part of the context
+
+The cover photograph shows the training on a city street, with vehicles, buildings, and other people in the surrounding scene. The ordinary activity around the participants is important to the image. It places the training inside the environment the subject concerns.
+
+The wider album adds a blue public-transport vehicle, participants positioned along the roadway, and an indoor gathering with a seated audience. Those frames give the training a broader setting than the cover can show alone: the street activity and the group assembled around it.
+
+## Different activities, a common service thread
+
+This entry connects naturally with the [December 2019 service album](/blog/scouting-service-december-2019/). Both belong to a record of scouting participation that extends beyond camping activities.
+
+The more formal description of my scouting mentorship and community-service work lives on the [experience page](/experience/#scouts). The albums add the occasions and visual details around that background: a training day, a particular setting, and a group taking part.
+
+## From a wide setting to smaller moments
+
+The street photographs place the people inside a busy environment; the indoor frame brings the group into one enclosed space. Moving between those views is what gives the twelve-image album its range.
+
+[The original accompanying link](https://lnkd.in/e_s_jREb) stays attached to this August 2019 training record.

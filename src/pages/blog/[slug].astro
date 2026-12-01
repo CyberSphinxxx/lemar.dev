@@ -4,19 +4,31 @@ import Layout from "../../layouts/Layout.astro";
 import { getPublishedPosts, postDate } from "../../lib/blog";
 import type { BlogPost } from "../../lib/blog";
 import UiIcon from "../../components/UiIcon.astro";
+import BlogStoryFeature from "../../components/BlogStoryFeature.astro";
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
   return posts.map((post, index) => ({
     params: { slug: post.slug },
-    props: { post, previous: posts[index + 1], next: posts[index - 1] },
+    props: {
+      post,
+      previous: posts[index + 1],
+      next: posts[index - 1],
+      related: post.data.related.flatMap((slug) => {
+        const match = posts.find(
+          (entry) => entry.slug === slug && entry.slug !== post.slug,
+        );
+        return match ? [match] : [];
+      }),
+    },
   }));
 }
 interface Props {
   post: BlogPost;
   previous?: BlogPost;
   next?: BlogPost;
+  related?: BlogPost[];
 }
-const { post, previous, next } = Astro.props;
+const { post, previous, next, related = [] } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
@@ -28,7 +40,9 @@ const { Content, headings } = await render(post);
       <a class="breadcrumb" href="/blog/">All notes</a><div class="post-meta">
         <time datetime={post.data.pubDate.toISOString()}
           >{postDate(post.data.pubDate)}</time
-        ><span>{post.minutes} min read</span>
+        ><span>{post.minutes} min read</span>{
+          post.data.story && <span>{post.data.story.format}</span>
+        }
       </div><h1>{post.data.title}</h1><p>{post.data.description}</p><ul
         class="post-tags"
         aria-label="Topics"
@@ -87,6 +101,9 @@ const { Content, headings } = await render(post);
             <>
               <p class="eyebrow">IN THIS NOTE</p>
               <nav aria-label="Article contents">
+                {post.data.story && (
+                  <a href="#story-feature-title">The short version</a>
+                )}
                 {headings
                   .filter((h) => h.depth <= 3)
                   .map((heading) => (
@@ -96,7 +113,10 @@ const { Content, headings } = await render(post);
             </>
           </aside>
         )
-      }<article class="prose"><Content /></article>
+      }<div class="article-reading">
+        {post.data.story && <BlogStoryFeature story={post.data.story} />}
+        <article class="prose"><Content /></article>
+      </div>
     </div>{
       post.data.gallery.length > 0 && (
         <section class="article-gallery" aria-labelledby="gallery-title">
@@ -115,9 +135,19 @@ const { Content, headings } = await render(post);
             Original images from the same post. Open any image for a closer
             look.
           </p>
-          <div class="article-photo-grid">
+          <div class="article-photo-grid" data-layout={post.data.galleryStyle}>
             {post.data.gallery.map((photo, index) => (
-              <figure>
+              <figure
+                style={[
+                  photo.height ? `--photo-height: ${photo.height}px` : "",
+                  photo.width ? `--photo-width: ${photo.width}px` : "",
+                ]
+                  .filter(Boolean)
+                  .join("; ")}
+                data-wide={
+                  photo.width && photo.width >= 800 ? "true" : undefined
+                }
+              >
                 <a
                   href={photo.src}
                   target="_blank"
@@ -129,6 +159,11 @@ const { Content, headings } = await render(post);
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
+                    style={
+                      photo.width
+                        ? `--photo-width: ${photo.width}px`
+                        : undefined
+                    }
                     loading="lazy"
                     decoding="async"
                   />
@@ -142,7 +177,30 @@ const { Content, headings } = await render(post);
           </div>
         </section>
       )
-    }<nav class="article-neighbors" aria-label="Other posts">
+    }
+    {
+      related.length > 0 && (
+        <section class="article-related" aria-labelledby="related-title">
+          <p class="eyebrow">FOLLOW THE THREAD</p>
+          <h2 id="related-title">
+            A little more context<span class="orange-period">.</span>
+          </h2>
+          <ul>
+            {related.map((entry) => (
+              <li>
+                <a href={`/blog/${entry.slug}/`}>
+                  <span>{entry.data.story?.format ?? "From the notebook"}</span>
+                  <h3>{entry.data.title}</h3>
+                  <p>{entry.data.description}</p>
+                  <UiIcon name="ri:arrow-right-up-line" size={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <nav class="article-neighbors" aria-label="Other posts">
       {
         previous ? (
           <a href={`/blog/${previous.slug}/`}>

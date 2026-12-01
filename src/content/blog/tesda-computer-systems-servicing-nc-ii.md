@@ -21,14 +21,56 @@
     "height": 606,
     "caption": "Original image shared with this LinkedIn post."
   },
-  "gallery": []
+  "gallery": [],
+  "story": {
+    "kind": "milestone",
+    "tone": "sky",
+    "marker": "NC II",
+    "title": "A foundation in computer systems servicing",
+    "summary": "I obtained TESDA’s National Certificate II in Computer Systems Servicing on June 23, 2023.",
+    "points": [
+      {
+        "label": "Computer systems",
+        "text": "Installation, configuration, and maintenance."
+      },
+      {
+        "label": "Networks and servers",
+        "text": "The systems around the individual computer."
+      },
+      {
+        "label": "The record",
+        "text": "The LinkedIn post announced adding the certification to my profile."
+      }
+    ],
+    "format": "Event notes"
+  },
+  "related": [
+    "html-course-great-learning",
+    "digital-solutions-summit"
+  ],
+  "galleryStyle": "grid",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-I obtained my National Certificate II in Computer Systems Servicing from TESDA on June 23, 2023. I later added the certification to LinkedIn and shared a short update.
+I obtained the **National Certificate II in Computer Systems Servicing** from **TESDA—the Technical Education and Skills Development Authority—on June 23, 2023**. I later shared an update when I added the certification to LinkedIn.
 
-## The skills behind the certificate
+The image attached to that update was LinkedIn’s celebration artwork. It is preserved here as the original post image, rather than presented as a scan of the certificate itself.
 
-The certification covers computer systems servicing, including installation, configuration, and maintenance of IT systems and networks.
+## What the qualification covers
 
-The image attached to the original post is LinkedIn’s celebration artwork, rather than a photograph or scan of the certificate. The qualification date and the later posting date are separate parts of this record.
+TESDA’s [Computer Systems Servicing NC II training regulations](https://www.tesda.gov.ph/Downloadables/TR%20Computer%20Systems%20Servicing%20NC%20II%20.pdf) describe four core areas: installing and configuring computer systems, setting up computer networks, setting up computer servers, and maintaining or repairing systems and networks.
+
+That scope gives the qualification a practical focus around the equipment and connections that software relies on. The original announcement highlighted installation, configuration, and maintenance as part of the skills I wanted to show in my profile.
+
+## Another side of working with technology
+
+The portfolio’s project pages mostly show applications and interfaces. Systems servicing represents a different part of my background: attention to the computer, its configuration, and the surrounding network.
+
+That background sits alongside the infrastructure and technology-resource responsibilities described in my [experience timeline](/experience/). It gives those responsibilities another point of reference alongside the application work shown in the project collection.
+
+## Keep the date and the record clear
+
+There are two moments in this entry: obtaining the qualification in June 2023, and later announcing that it had been added to LinkedIn. The achievement date belongs in the text, while the article header preserves the posting date.
+
+Together with the [HTML course note](/blog/html-course-great-learning/), this entry shows different kinds of learning in my background. One revisits the structure of a web page; the other concerns the systems and networks around the software. Both sit alongside ongoing project work.

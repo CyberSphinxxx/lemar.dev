@@ -88,20 +88,56 @@
       "width": 480,
       "height": 360
     }
-  ]
+  ],
+  "story": {
+    "kind": "milestone",
+    "tone": "sky",
+    "marker": "Runner-up",
+    "title": "Coral health as the problem to solve",
+    "summary": "Coral Vision represented the USTP CDO IT Department at the IEEE Smart Mobility Hackathon 2025.",
+    "points": [
+      {
+        "label": "Result",
+        "text": "First runner-up on September 4, 2025, after three days of teamwork and pitching."
+      },
+      {
+        "label": "Proposal",
+        "text": "Smart Unmanned Submersible Rover for Coral Health Monitoring."
+      },
+      {
+        "label": "Approach",
+        "text": "Robotics and sensor technology directed toward a marine ecosystem problem."
+      }
+    ],
+    "format": "Event notes"
+  },
+  "related": [
+    "u-ignite-2025-second-place",
+    "routacagayan-aws-mini-hackathon"
+  ],
+  "galleryStyle": "spread",
+  "updatedDate": "2026-12-01T00:00:00+08:00"
 }
 ---
 
-On September 4, 2025, our team Coral Vision finished as first runner-up at the IEEE Smart Mobility Hackathon 2025. We represented the IT Department of USTP CDO.
+On **September 4, 2025**, our team, **Coral Vision**, finished as **first runner-up at the IEEE Smart Mobility Hackathon 2025**. We represented the IT Department of USTP CDO with a project titled **Smart Unmanned Submersible Rover for Coral Health Monitoring**.
 
-## The project we presented
+The original announcement looked back on three days of teamwork, late nights, and repeated pitching. The result was something we were proud to share after that effort.
 
-Our entry was Smart Unmanned Submersible Rover for Coral Health Monitoring, a solution designed to help protect marine ecosystems through robotics and sensor technology.
+## Connect the system to an environmental question
 
-The experience involved three days of teamwork, innovation, late nights, and repeated pitching. It gave us a chance to bring the idea in front of others and explain the problem we wanted to address.
+The rover proposal was designed around coral health monitoring, using robotics and sensor technology to help address a marine ecosystem problem. That purpose gave the technical work a subject beyond the machinery itself.
 
-## The team and support
+It is a useful way to introduce a project: begin with the question the system is meant to support, then explain the technology in relation to it. The project title makes both parts visible—the submersible rover and the monitoring task.
 
-Thank you to our coach, Engr. Jay Noel N. Rojo, and my teammates Noel Jhumel Blanco and John Michael Angelo Binonggo. I am grateful to the mentors and everyone who supported the work.
+## Build and explain as a team
 
-The original announcement calls the result **first runner-up**. [Read the linked coverage](https://lnkd.in/gpWZqM9p) and explore the original photos below.
+I thanked our coach, **Engr. Jay Noel N. Rojo**, and my teammates, **Noel Jhumel Blanco** and **John Michael Angelo Binonggo**. Their work and the guidance of mentors were central to the experience.
+
+Pitching was part of the three-day effort. Explaining a technical idea repeatedly asks the team to keep connecting its components back to the problem. That is especially relevant when the proposal brings together different areas such as robotics, sensing, and monitoring.
+
+## The wider Coral Vision thread
+
+This portfolio also has a [Coral Vision project page](/projects/coral-vision/) describing a Django and YOLOv5 web application for identifying healthy and bleached coral. That page documents the web and computer vision work; the hackathon announcement documents the rover proposal and competition result. They are related parts of the subject, with their own scopes.
+
+The original post links to [an accompanying announcement](https://lnkd.in/gpWZqM9p). The full photo set below keeps the people and the event alongside the project name and the placing.

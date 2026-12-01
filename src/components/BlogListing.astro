@@ -1,6 +1,6 @@
 ---
 import type { BlogPost } from "../lib/blog";
-import { postDate } from "../lib/blog";
+import { postDate, postReadingText } from "../lib/blog";
 import UiIcon from "./UiIcon.astro";
 interface Props {
   posts: BlogPost[];
@@ -21,7 +21,7 @@ const { posts, searchable = false } = Astro.props;
                   post.data.title,
                   post.data.description,
                   ...post.data.tags,
-                  post.body ?? "",
+                  postReadingText(post),
                 ].join(" ")
               : undefined
           }
