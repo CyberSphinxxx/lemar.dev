@@ -56,7 +56,26 @@ Write the article below the frontmatter. The page supplies the main heading; sta
 
 Set `draft: false` when ready. Drafts and future-dated posts are excluded from pages and RSS. This is a static site: a scheduled post becomes visible on the next build after its date, so schedule a hosting rebuild if you need timed publication. The first six entries appear on `/blog/`; older entries paginate automatically. Articles include reading time, a contents list, and previous/next navigation. The feed is `/blog/rss.xml`.
 
-Before public hosting, set `site` in `astro.config.mjs` to the verified public portfolio URL so RSS uses the correct origin. Without it, the generated feed falls back to Astro’s build URL origin.
+Set the `SITE_URL` build environment variable to the verified public portfolio URL so canonical links and RSS use the correct origin. Use the same production URL for preview builds. Without it, the generated feed falls back to Astro’s build URL origin.
+
+## Cloudflare Pages
+
+This is a static Astro site; no Cloudflare server adapter, Worker, or Vercel integration is required.
+
+Connect the GitHub repository in Cloudflare **Workers & Pages → Create application → Pages → Import an existing Git repository** with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Repository | `CyberSphinxxx/lemar.dev` |
+| Production branch | `codex/portfolio-studio` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | Repository root |
+| Node.js | 22 (also specified in `.node-version`) |
+| `SITE_URL` environment variable | The assigned production URL, e.g. `https://lemar.pages.dev` if that project name is available |
+
+Cloudflare builds and deploys pushes to the configured production branch automatically. Other branches can have preview deployments. The project name determines the `pages.dev` address; availability is confirmed when Cloudflare creates the project. If the project name changes or a custom domain is added, update `SITE_URL` and rebuild. Keep the generated `404.html` so missing routes use the portfolio's own error page.
 
 ## Verification
 
