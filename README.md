@@ -62,18 +62,21 @@ Set the `SITE_URL` build environment variable to the verified public portfolio U
 
 This is a static Astro site; no Cloudflare server adapter, Worker, or Vercel integration is required.
 
+Production project: **`lemar-dev`**, at **https://lemar-dev.pages.dev**. The shorter `lemar.pages.dev` name was unavailable when the project was created.
+
 Connect the GitHub repository in Cloudflare **Workers & Pages → Create application → Pages → Import an existing Git repository** with these settings:
 
 | Setting | Value |
 | --- | --- |
 | Repository | `CyberSphinxxx/lemar.dev` |
+| Project name | `lemar-dev` |
 | Production branch | `codex/portfolio-studio` |
 | Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Root directory | Repository root |
 | Node.js | 22 (also specified in `.node-version`) |
-| `SITE_URL` environment variable | The assigned production URL, e.g. `https://lemar.pages.dev` if that project name is available |
+| `SITE_URL` environment variable | `https://lemar-dev.pages.dev` (Production and Preview) |
 
 Cloudflare builds and deploys pushes to the configured production branch automatically. Other branches can have preview deployments. The project name determines the `pages.dev` address; availability is confirmed when Cloudflare creates the project. If the project name changes or a custom domain is added, update `SITE_URL` and rebuild. Keep the generated `404.html` so missing routes use the portfolio's own error page.
 
