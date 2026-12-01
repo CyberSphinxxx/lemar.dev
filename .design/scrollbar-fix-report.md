@@ -1,0 +1,9 @@
+# Scrollbar styling and modal stability
+
+Added a native 12px scrollbar with a dark track, rounded muted thumb, orange hover, and lighter pressed state for browsers supporting the WebKit scrollbar selectors. Standards-based scrollbar coloring supplies the other-browser treatment. Forced-color mode retains native colors. The native scroll mechanics remain in place.
+
+The contact dialog locks page scrolling using `overflow: hidden`. The disappearing viewport scrollbar previously changed the available layout width. `scrollbar-gutter: stable` now reserves its space on the root. A feature-detected fallback measures the original scrollbar gap before opening and applies equivalent logical padding in browsers without gutter support. Closing the dialog removes the fallback variable and the scroll lock.
+
+Verification: production build passed with zero Astro/TypeScript diagnostics; generated-site audit passed 56 HTML pages and 1,825 local links/assets. In-app Chromium checks at 1366px and 390px measured identical header x positions and widths before opening, during the modal, and after waiting for scroll-lock removal. Desktop x/width stayed 56/1242.4; mobile stayed 20/338.4. Hero and About widths were also unchanged on desktop. A footer-trigger check preserved scroll position at approximately 5337.6px. Escape and the close button both closed the modal; focus restoration and lock cleanup were observed. The mobile modal fitted its viewport, computed scrollbar styles matched the intended colors and width, and the browser error log was empty. Temporary viewport overrides were reset.
+
+Older-browser fallback and forced-color styling were inspected in source; Firefox, Safari, and operating-system accessibility modes were not run. This report covers the scrollbar/modal fix, not the still-pending visual review of the expanded blog layouts or the separate Cloudflare Git connection repair.

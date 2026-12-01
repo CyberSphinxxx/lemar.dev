@@ -256,6 +256,17 @@ if (contactDialog && typeof contactDialog.showModal === "function") {
         event.preventDefault();
         if (contactDialog.open) return;
         previousFocus = trigger;
+        // Older browsers need the scrollbar's space restored while scrolling is locked.
+        if (!CSS.supports("scrollbar-gutter", "stable")) {
+          const gap = Math.max(
+            0,
+            window.innerWidth - document.documentElement.clientWidth,
+          );
+          document.documentElement.style.setProperty(
+            "--dialog-scrollbar-gap",
+            `${gap}px`,
+          );
+        }
         contactDialog.showModal();
         document.documentElement.classList.add("dialog-open");
       });
@@ -273,6 +284,7 @@ if (contactDialog && typeof contactDialog.showModal === "function") {
   });
   contactDialog.addEventListener("close", () => {
     document.documentElement.classList.remove("dialog-open");
+    document.documentElement.style.removeProperty("--dialog-scrollbar-gap");
     previousFocus?.focus({ preventScroll: true });
   });
   contactDialog.addEventListener("keydown", (event) => {

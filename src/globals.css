@@ -36,6 +36,43 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-offset, 140px);
+  scrollbar-gutter: stable;
+  background: var(--canvas);
+}
+@media (forced-colors: none) {
+  html {
+    scrollbar-color: #747c6d var(--canvas);
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: var(--canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      min-height: 48px;
+      border: 3px solid var(--canvas);
+      border-radius: 999px;
+      background: #747c6d;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: #ff9676;
+    }
+  }
+}
+@supports not (scrollbar-gutter: stable) {
+  html.dialog-open {
+    padding-inline-end: var(--dialog-scrollbar-gap, 0px);
+  }
 }
 body {
   margin: 0;
